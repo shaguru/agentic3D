@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "id": "bevel-after-recess",
+  "title": "Reverse-order bevel regression",
+  "commands": "bevel-after-recess.json",
+  "description": "Five-command regression: scale a cube, inset face 10, recess face 23, then bevel the twelve original convex perimeter edges.",
+  "expected_status": "passed",
+  "failure": {
+    "after_command": 5,
+    "code": "invalid_mesh",
+    "message": "invalid mesh: face 118 must be convex without collinear corners",
+    "message_regex": "face 118 must be convex without collinear corners"
+  },
+  "known_limitations": [
+    "The reverse-order solver now supports beveling the twelve original convex outer edges after the inset and recess.",
+    "The plain mesh.bevel command remains outside this regression because it also selects cavity edges; this fixture explicitly selects only the original outer perimeter."
+  ],
+  "human_steps": [
+    "Create a size-2 cube and component-scale all eight source vertices by [1.4,0.9,0.35].",
+    "Select source face 10, inset 0.16, then select cap 23 and extrude -0.08.",
+    "Select the twelve original outer cube edges and bevel width 0.06, segments 3, profile 0.5."
+  ],
+  "checkpoints": [
+    {
+      "after_command": 1,
+      "label": "Cube source",
+      "object_id": 1,
+      "expected": {
+        "digest": "046b8fc2d5ca957b59e2af4b4794f7af5cdd0f2029aeca74f3756b5b22f39cdc",
+        "source_stats": {
+          "boundary_edges": 0,
+          "edges": 12,
+          "faces": 6,
+          "triangles": 12,
+          "vertices": 8
+        },
+        "evaluated_stats": {
+          "boundary_edges": 0,
+          "edges": 12,
+          "faces": 6,
+          "triangles": 12,
+          "vertices": 8
+        }
+      }
+    },
+    {
+      "after_command": 2,
+      "label": "Source scaled",
+      "object_id": 1,
+      "expected": {
+        "digest": "b83b0fb1eb23fb53bf07495024d3f8673d2bad7a8af047fcb1b6e1fe9a47ba10",
+        "source_stats": {
+          "boundary_edges": 0,
+          "edges": 12,
+          "faces": 6,
+          "triangles": 12,
+          "vertices": 8
+        },
+        "evaluated_stats": {
+          "boundary_edges": 0,
+          "edges": 12,
+          "faces": 6,
+          "triangles": 12,
+          "vertices": 8
+        }
+      }
+    },
+    {
+      "after_command": 3,
+      "label": "Inset face 10",
+      "object_id": 1,
+      "expected": {
+        "digest": "f62bf2a7a875ec8e95631f1d08948bb0de70520b2f29ef045e8dda22dd4ae803",
+        "source_stats": {
+          "boundary_edges": 0,
+          "edges": 20,
+          "faces": 10,
+          "triangles": 20,
+          "vertices": 12
+        },
+        "evaluated_stats": {
+          "boundary_edges": 0,
+          "edges": 20,
+          "faces": 10,
+          "triangles": 20,
+          "vertices": 12
+        }
+      }
+    },
+    {
+      "after_command": 4,
+      "label": "Recess face 23",
+      "object_id": 1,
+      "expected": {
+        "digest": "4a64006b2bbc92cd45d88ce63f60c5742e9afa5d61ac3a11cf10101284710928",
+        "source_stats": {
+          "boundary_edges": 0,
+          "edges": 28,
+          "faces": 14,
+          "triangles": 28,
+          "vertices": 16
+        },
+        "evaluated_stats": {
+          "boundary_edges": 0,
+          "edges": 28,
+          "faces": 14,
+          "triangles": 28,
+          "vertices": 16
+        }
+      }
+    },
+    {
+      "after_command": 5,
+      "label": "Rounded outer edges after inset and recess",
+      "object_id": 1,
+      "expected": {
+        "digest": "14d0a987e6b2f660f95ec3df8a37deb3a7140de9ad9414a27b1d1e084326e7c3",
+        "source_stats": {
+          "boundary_edges": 0,
+          "edges": 124,
+          "faces": 54,
+          "triangles": 140,
+          "vertices": 72
+        },
+        "evaluated_stats": {
+          "boundary_edges": 0,
+          "edges": 124,
+          "faces": 54,
+          "triangles": 140,
+          "vertices": 72
+        }
+      }
+    }
+  ],
+  "expected_final": {
+    "digest": "14d0a987e6b2f660f95ec3df8a37deb3a7140de9ad9414a27b1d1e084326e7c3",
+    "source_stats": {
+      "boundary_edges": 0,
+      "edges": 124,
+      "faces": 54,
+      "triangles": 140,
+      "vertices": 72
+    },
+    "evaluated_stats": {
+      "boundary_edges": 0,
+      "edges": 124,
+      "faces": 54,
+      "triangles": 140,
+      "vertices": 72
+    }
+  },
+  "resolution": {
+    "status": "passed",
+    "solver": "derived-face reverse-order bevel",
+    "final_digest": "14d0a987e6b2f660f95ec3df8a37deb3a7140de9ad9414a27b1d1e084326e7c3"
+  }
+}

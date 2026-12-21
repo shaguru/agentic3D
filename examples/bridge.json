@@ -1,0 +1,9 @@
+[
+  {"command":"mesh.delete_faces","args":{"object_id":1,"face_ids":[11,12,13,14]}},
+  {"command":"mesh.uv_box_project","args":{"object_id":1,"tiles_per_meter":1.0}},
+  {"command":"mesh.bridge_edge_loops","args":{
+    "object_id":1,"spans":4,"twist":0,"taper":0.7,
+    "edges":[{"from":1,"to":2},{"from":2,"to":3},{"from":3,"to":4},{"from":1,"to":4},
+             {"from":5,"to":6},{"from":6,"to":7},{"from":7,"to":8},{"from":5,"to":8}]
+  }}
+]

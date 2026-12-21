@@ -1,0 +1,8 @@
+[
+  {"command": "mesh.uv_box_project", "args": {"object_id": 1, "tiles_per_meter": 1.0}},
+  {"command": "modifier.add_bevel", "args": {"object_id": 1, "name": "Rounded edge mask", "width": 0.25, "segments": 6, "profile": 0.5, "edge_mask": [{"from": 2, "to": 6}, {"from": 5, "to": 6}, {"from": 6, "to": 7}]}},
+  {"command": "scene.create_cube", "args": {"name": "Vertex-mask cube", "size": 2.0}},
+  {"command": "scene.transform", "args": {"object_id": 2, "transform": {"translation": [3.0, 0.0, 0.0], "rotation_degrees": [0.0, 0.0, 0.0], "scale": [1.0, 1.0, 1.0]}}},
+  {"command": "mesh.uv_box_project", "args": {"object_id": 2, "tiles_per_meter": 1.0}},
+  {"command": "modifier.add_bevel", "args": {"object_id": 2, "name": "Adjacent corner mask", "width": 0.3, "segments": 1, "profile": 0.5, "vertex_mask": [2, 6]}}
+]

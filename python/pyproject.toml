@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ezee3d"
+version = "0.1.0"
+description = "Dependency-free Python client for the EZEE 3D Rust command engine"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+test = ["jsonschema>=4.23,<5"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ezee*"]

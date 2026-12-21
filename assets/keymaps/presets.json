@@ -1,0 +1,884 @@
+[
+  {
+    "name": "3ds Max",
+    "navigation": "max",
+    "mouse_navigation": "max",
+    "version": 1,
+    "selection_semantics": "contextual_component_mode",
+    "tool_activation": "shortcut_or_search",
+    "conflict_policy": "reject_and_explain",
+    "bindings": [
+      {
+        "key": "Q",
+        "action": "select"
+      },
+      {
+        "key": "W",
+        "action": "move"
+      },
+      {
+        "key": "E",
+        "action": "rotate"
+      },
+      {
+        "key": "R",
+        "action": "scale"
+      },
+      {
+        "key": "Tab",
+        "action": "toggle_mode"
+      },
+      {
+        "key": "1",
+        "action": "vertex_mode"
+      },
+      {
+        "key": "2",
+        "action": "edge_mode"
+      },
+      {
+        "key": "4",
+        "action": "face_mode"
+      },
+      {
+        "key": "R",
+        "ctrl": true,
+        "context": "mesh",
+        "action": "loop_cut"
+      },
+      {
+        "key": "B",
+        "ctrl": true,
+        "context": "mesh",
+        "action": "bevel"
+      },
+      {
+        "key": "B",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh",
+        "action": "bridge"
+      },
+      {
+        "key": "M",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh",
+        "action": "weld"
+      },
+      {
+        "key": "Z",
+        "action": "frame"
+      },
+      {
+        "key": "Home",
+        "action": "frame_all"
+      },
+      {
+        "key": "5",
+        "action": "toggle_projection"
+      },
+      {
+        "key": "Delete",
+        "action": "delete"
+      },
+      {
+        "key": "Z",
+        "ctrl": true,
+        "action": "undo"
+      },
+      {
+        "key": "Y",
+        "ctrl": true,
+        "action": "redo"
+      },
+      {
+        "key": "S",
+        "ctrl": true,
+        "action": "save"
+      },
+      {
+        "key": "B",
+        "action": "box_select",
+        "context": "mesh"
+      },
+      {
+        "key": "B",
+        "shift": true,
+        "action": "lasso_select",
+        "context": "mesh"
+      },
+      {
+        "key": "C",
+        "action": "circle_select",
+        "context": "mesh"
+      },
+      {
+        "key": "X",
+        "alt": true,
+        "action": "selection_through",
+        "context": "mesh"
+      },
+      {
+        "key": "A",
+        "ctrl": true,
+        "action": "select_all",
+        "context": "mesh"
+      },
+      {
+        "key": "A",
+        "alt": false,
+        "ctrl": true,
+        "shift": true,
+        "action": "select_none",
+        "context": "mesh"
+      },
+      {
+        "key": "I",
+        "ctrl": true,
+        "action": "select_invert",
+        "context": "mesh"
+      },
+      {
+        "key": "ArrowUp",
+        "ctrl": true,
+        "action": "select_grow",
+        "context": "mesh"
+      },
+      {
+        "key": "ArrowDown",
+        "ctrl": true,
+        "action": "select_shrink",
+        "context": "mesh"
+      },
+      {
+        "key": "L",
+        "ctrl": true,
+        "action": "select_linked",
+        "context": "mesh"
+      },
+      {
+        "key": "B",
+        "alt": true,
+        "action": "select_boundary",
+        "context": "mesh"
+      },
+      {
+        "key": "L",
+        "alt": true,
+        "action": "select_loop",
+        "context": "mesh"
+      },
+      {
+        "key": "R",
+        "alt": true,
+        "action": "select_ring",
+        "context": "mesh"
+      },
+      {
+        "action": "fill_holes",
+        "key": "F",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh"
+      },
+      {
+        "action": "triangulate",
+        "key": "T",
+        "ctrl": true,
+        "context": "mesh"
+      },
+      {
+        "key": "P",
+        "action": "paint_select",
+        "context": "mesh"
+      },
+      {
+        "key": "X",
+        "shift": true,
+        "action": "crossing_selection",
+        "context": "mesh"
+      },
+      {
+        "key": "P",
+        "shift": true,
+        "action": "shortest_path",
+        "context": "mesh"
+      },
+      {
+        "key": "R",
+        "shift": true,
+        "action": "repeat_last"
+      }
+    ]
+  },
+  {
+    "name": "Blender",
+    "navigation": "blender",
+    "mouse_navigation": "blender",
+    "version": 1,
+    "selection_semantics": "contextual_component_mode",
+    "tool_activation": "shortcut_or_search",
+    "conflict_policy": "reject_and_explain",
+    "bindings": [
+      {
+        "key": "G",
+        "action": "move"
+      },
+      {
+        "key": "R",
+        "action": "rotate"
+      },
+      {
+        "key": "S",
+        "action": "scale"
+      },
+      {
+        "key": "Tab",
+        "action": "toggle_mode"
+      },
+      {
+        "key": "1",
+        "context": "mesh",
+        "action": "vertex_mode"
+      },
+      {
+        "key": "2",
+        "context": "mesh",
+        "action": "edge_mode"
+      },
+      {
+        "key": "3",
+        "context": "mesh",
+        "action": "face_mode"
+      },
+      {
+        "key": "R",
+        "ctrl": true,
+        "context": "mesh",
+        "action": "loop_cut"
+      },
+      {
+        "key": "B",
+        "ctrl": true,
+        "context": "mesh",
+        "action": "bevel"
+      },
+      {
+        "key": "B",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh",
+        "action": "bridge"
+      },
+      {
+        "key": "M",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh",
+        "action": "weld"
+      },
+      {
+        "key": "E",
+        "context": "mesh",
+        "action": "extrude"
+      },
+      {
+        "key": "I",
+        "context": "mesh",
+        "action": "inset"
+      },
+      {
+        "key": "F",
+        "action": "frame"
+      },
+      {
+        "key": "Home",
+        "action": "frame_all"
+      },
+      {
+        "key": "5",
+        "action": "toggle_projection"
+      },
+      {
+        "key": "Delete",
+        "action": "delete"
+      },
+      {
+        "key": "Z",
+        "ctrl": true,
+        "action": "undo"
+      },
+      {
+        "key": "Z",
+        "ctrl": true,
+        "shift": true,
+        "action": "redo"
+      },
+      {
+        "key": "S",
+        "ctrl": true,
+        "action": "save"
+      },
+      {
+        "key": "B",
+        "action": "box_select",
+        "context": "mesh"
+      },
+      {
+        "key": "B",
+        "shift": true,
+        "action": "lasso_select",
+        "context": "mesh"
+      },
+      {
+        "key": "C",
+        "action": "circle_select",
+        "context": "mesh"
+      },
+      {
+        "key": "Z",
+        "alt": true,
+        "action": "selection_through",
+        "context": "mesh"
+      },
+      {
+        "key": "A",
+        "ctrl": false,
+        "action": "select_all",
+        "context": "mesh"
+      },
+      {
+        "key": "A",
+        "alt": true,
+        "ctrl": false,
+        "shift": false,
+        "action": "select_none",
+        "context": "mesh"
+      },
+      {
+        "key": "I",
+        "ctrl": true,
+        "action": "select_invert",
+        "context": "mesh"
+      },
+      {
+        "key": "ArrowUp",
+        "ctrl": true,
+        "action": "select_grow",
+        "context": "mesh"
+      },
+      {
+        "key": "ArrowDown",
+        "ctrl": true,
+        "action": "select_shrink",
+        "context": "mesh"
+      },
+      {
+        "key": "L",
+        "ctrl": true,
+        "action": "select_linked",
+        "context": "mesh"
+      },
+      {
+        "key": "B",
+        "alt": true,
+        "action": "select_boundary",
+        "context": "mesh"
+      },
+      {
+        "key": "L",
+        "alt": true,
+        "action": "select_loop",
+        "context": "mesh"
+      },
+      {
+        "key": "R",
+        "alt": true,
+        "action": "select_ring",
+        "context": "mesh"
+      },
+      {
+        "action": "fill_holes",
+        "key": "F",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh"
+      },
+      {
+        "action": "triangulate",
+        "key": "T",
+        "ctrl": true,
+        "context": "mesh"
+      },
+      {
+        "key": "P",
+        "action": "paint_select",
+        "context": "mesh"
+      },
+      {
+        "key": "X",
+        "shift": true,
+        "action": "crossing_selection",
+        "context": "mesh"
+      },
+      {
+        "key": "P",
+        "shift": true,
+        "action": "shortest_path",
+        "context": "mesh"
+      },
+      {
+        "key": "R",
+        "shift": true,
+        "action": "repeat_last"
+      }
+    ]
+  },
+  {
+    "name": "Maya",
+    "navigation": "maya",
+    "mouse_navigation": "maya",
+    "version": 1,
+    "selection_semantics": "contextual_component_mode",
+    "tool_activation": "shortcut_or_search",
+    "conflict_policy": "reject_and_explain",
+    "bindings": [
+      {
+        "key": "Q",
+        "action": "select"
+      },
+      {
+        "key": "W",
+        "action": "move"
+      },
+      {
+        "key": "E",
+        "action": "rotate"
+      },
+      {
+        "key": "R",
+        "action": "scale"
+      },
+      {
+        "key": "F8",
+        "action": "toggle_mode"
+      },
+      {
+        "key": "F9",
+        "action": "vertex_mode"
+      },
+      {
+        "key": "F10",
+        "action": "edge_mode"
+      },
+      {
+        "key": "F11",
+        "action": "face_mode"
+      },
+      {
+        "key": "R",
+        "ctrl": true,
+        "context": "mesh",
+        "action": "loop_cut"
+      },
+      {
+        "key": "B",
+        "ctrl": true,
+        "context": "mesh",
+        "action": "bevel"
+      },
+      {
+        "key": "B",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh",
+        "action": "bridge"
+      },
+      {
+        "key": "M",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh",
+        "action": "weld"
+      },
+      {
+        "key": "E",
+        "ctrl": true,
+        "context": "mesh",
+        "action": "extrude"
+      },
+      {
+        "key": "F",
+        "action": "frame"
+      },
+      {
+        "key": "Home",
+        "action": "frame_all"
+      },
+      {
+        "key": "5",
+        "action": "toggle_projection"
+      },
+      {
+        "key": "Delete",
+        "action": "delete"
+      },
+      {
+        "key": "Z",
+        "ctrl": true,
+        "action": "undo"
+      },
+      {
+        "key": "Y",
+        "ctrl": true,
+        "action": "redo"
+      },
+      {
+        "key": "S",
+        "ctrl": true,
+        "action": "save"
+      },
+      {
+        "key": "B",
+        "action": "box_select",
+        "context": "mesh"
+      },
+      {
+        "key": "B",
+        "shift": true,
+        "action": "lasso_select",
+        "context": "mesh"
+      },
+      {
+        "key": "C",
+        "action": "circle_select",
+        "context": "mesh"
+      },
+      {
+        "key": "X",
+        "alt": true,
+        "action": "selection_through",
+        "context": "mesh"
+      },
+      {
+        "key": "A",
+        "ctrl": true,
+        "action": "select_all",
+        "context": "mesh"
+      },
+      {
+        "key": "A",
+        "alt": false,
+        "ctrl": true,
+        "shift": true,
+        "action": "select_none",
+        "context": "mesh"
+      },
+      {
+        "key": "I",
+        "ctrl": true,
+        "action": "select_invert",
+        "context": "mesh"
+      },
+      {
+        "key": "ArrowUp",
+        "ctrl": true,
+        "action": "select_grow",
+        "context": "mesh"
+      },
+      {
+        "key": "ArrowDown",
+        "ctrl": true,
+        "action": "select_shrink",
+        "context": "mesh"
+      },
+      {
+        "key": "L",
+        "ctrl": true,
+        "action": "select_linked",
+        "context": "mesh"
+      },
+      {
+        "key": "B",
+        "alt": true,
+        "action": "select_boundary",
+        "context": "mesh"
+      },
+      {
+        "key": "L",
+        "alt": true,
+        "action": "select_loop",
+        "context": "mesh"
+      },
+      {
+        "key": "R",
+        "alt": true,
+        "action": "select_ring",
+        "context": "mesh"
+      },
+      {
+        "action": "fill_holes",
+        "key": "F",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh"
+      },
+      {
+        "action": "triangulate",
+        "key": "T",
+        "ctrl": true,
+        "context": "mesh"
+      },
+      {
+        "key": "P",
+        "action": "paint_select",
+        "context": "mesh"
+      },
+      {
+        "key": "X",
+        "shift": true,
+        "action": "crossing_selection",
+        "context": "mesh"
+      },
+      {
+        "key": "P",
+        "shift": true,
+        "action": "shortest_path",
+        "context": "mesh"
+      },
+      {
+        "key": "R",
+        "shift": true,
+        "action": "repeat_last"
+      }
+    ]
+  },
+  {
+    "name": "EZEE",
+    "navigation": "ezee",
+    "mouse_navigation": "blender",
+    "version": 1,
+    "selection_semantics": "contextual_component_mode",
+    "tool_activation": "shortcut_or_search",
+    "conflict_policy": "reject_and_explain",
+    "bindings": [
+      {
+        "key": "Q",
+        "action": "select"
+      },
+      {
+        "key": "W",
+        "action": "move"
+      },
+      {
+        "key": "E",
+        "action": "rotate"
+      },
+      {
+        "key": "R",
+        "action": "scale"
+      },
+      {
+        "key": "Tab",
+        "action": "toggle_mode"
+      },
+      {
+        "key": "1",
+        "context": "mesh",
+        "action": "vertex_mode"
+      },
+      {
+        "key": "2",
+        "context": "mesh",
+        "action": "edge_mode"
+      },
+      {
+        "key": "3",
+        "context": "mesh",
+        "action": "face_mode"
+      },
+      {
+        "key": "R",
+        "ctrl": true,
+        "context": "mesh",
+        "action": "loop_cut"
+      },
+      {
+        "key": "B",
+        "ctrl": true,
+        "context": "mesh",
+        "action": "bevel"
+      },
+      {
+        "key": "B",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh",
+        "action": "bridge"
+      },
+      {
+        "key": "M",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh",
+        "action": "weld"
+      },
+      {
+        "key": "E",
+        "ctrl": true,
+        "context": "mesh",
+        "action": "extrude"
+      },
+      {
+        "key": "I",
+        "context": "mesh",
+        "action": "inset"
+      },
+      {
+        "key": "F",
+        "action": "frame"
+      },
+      {
+        "key": "Home",
+        "action": "frame_all"
+      },
+      {
+        "key": "5",
+        "action": "toggle_projection"
+      },
+      {
+        "key": "Delete",
+        "action": "delete"
+      },
+      {
+        "key": "Z",
+        "ctrl": true,
+        "action": "undo"
+      },
+      {
+        "key": "Y",
+        "ctrl": true,
+        "action": "redo"
+      },
+      {
+        "key": "S",
+        "ctrl": true,
+        "action": "save"
+      },
+      {
+        "key": "B",
+        "action": "box_select",
+        "context": "mesh"
+      },
+      {
+        "key": "B",
+        "shift": true,
+        "action": "lasso_select",
+        "context": "mesh"
+      },
+      {
+        "key": "C",
+        "action": "circle_select",
+        "context": "mesh"
+      },
+      {
+        "key": "X",
+        "alt": true,
+        "action": "selection_through",
+        "context": "mesh"
+      },
+      {
+        "key": "A",
+        "ctrl": true,
+        "action": "select_all",
+        "context": "mesh"
+      },
+      {
+        "key": "A",
+        "alt": false,
+        "ctrl": true,
+        "shift": true,
+        "action": "select_none",
+        "context": "mesh"
+      },
+      {
+        "key": "I",
+        "ctrl": true,
+        "action": "select_invert",
+        "context": "mesh"
+      },
+      {
+        "key": "ArrowUp",
+        "ctrl": true,
+        "action": "select_grow",
+        "context": "mesh"
+      },
+      {
+        "key": "ArrowDown",
+        "ctrl": true,
+        "action": "select_shrink",
+        "context": "mesh"
+      },
+      {
+        "key": "L",
+        "ctrl": true,
+        "action": "select_linked",
+        "context": "mesh"
+      },
+      {
+        "key": "B",
+        "alt": true,
+        "action": "select_boundary",
+        "context": "mesh"
+      },
+      {
+        "key": "L",
+        "alt": true,
+        "action": "select_loop",
+        "context": "mesh"
+      },
+      {
+        "key": "R",
+        "alt": true,
+        "action": "select_ring",
+        "context": "mesh"
+      },
+      {
+        "action": "fill_holes",
+        "key": "F",
+        "ctrl": true,
+        "shift": true,
+        "context": "mesh"
+      },
+      {
+        "action": "triangulate",
+        "key": "T",
+        "ctrl": true,
+        "context": "mesh"
+      },
+      {
+        "key": "P",
+        "action": "paint_select",
+        "context": "mesh"
+      },
+      {
+        "key": "X",
+        "shift": true,
+        "action": "crossing_selection",
+        "context": "mesh"
+      },
+      {
+        "key": "P",
+        "shift": true,
+        "action": "shortest_path",
+        "context": "mesh"
+      },
+      {
+        "key": "R",
+        "shift": true,
+        "action": "repeat_last"
+      }
+    ]
+  }
+]

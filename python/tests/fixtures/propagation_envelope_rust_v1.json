@@ -1,0 +1,116 @@
+[
+  {
+    "aggregate_interval": [
+      0.0,
+      0.0005917998709566348
+    ],
+    "certified": false,
+    "classification_interval": [
+      2.7742499396602096e-8,
+      2.7742499396602102e-8
+    ],
+    "complete": true,
+    "construction_interval": [
+      0.0,
+      0.0005916510225031516
+    ],
+    "digest": "2eceb4a6690466397ebd2fb369065105f5e23fc5bb30f8beb44b7e5ad283076e",
+    "missing_proof_reasons": [
+      "exact_construction_root_enclosure",
+      "represented_output_proof",
+      "robust_predicate_enclosure"
+    ],
+    "mutation_ready": false,
+    "operation": "union",
+    "output_interval": [
+      0.0,
+      1.2105763073909263e-7
+    ],
+    "publication_ready": false,
+    "stitching_interval": [
+      0.0,
+      4.733990977001671e-11
+    ],
+    "version": 1,
+    "volume_interval": [
+      0.0,
+      9.823270669118149e-13
+    ]
+  },
+  {
+    "aggregate_interval": [
+      0.0,
+      0.00023647629418232903
+    ],
+    "certified": false,
+    "classification_interval": [
+      2.77356781863388e-8,
+      2.7735678186338805e-8
+    ],
+    "complete": true,
+    "construction_interval": [
+      0.0,
+      0.00023638532903483858
+    ],
+    "digest": "d60308e7a5a38464b35f4b4fb8360c7c9cb7c8113700b878c5f61605a46d04f4",
+    "missing_proof_reasons": [
+      "exact_construction_root_enclosure",
+      "represented_output_proof",
+      "robust_predicate_enclosure"
+    ],
+    "mutation_ready": false,
+    "operation": "intersection",
+    "output_interval": [
+      0.0,
+      6.322029370090744e-8
+    ],
+    "publication_ready": false,
+    "stitching_interval": [
+      0.0,
+      9.130474154517295e-12
+    ],
+    "version": 1,
+    "volume_interval": [
+      0.0,
+      4.4018608202911486e-14
+    ]
+  },
+  {
+    "aggregate_interval": [
+      0.0,
+      0.00042854867480352887
+    ],
+    "certified": false,
+    "classification_interval": [
+      2.776751050090085e-8,
+      2.7767510500900858e-8
+    ],
+    "complete": true,
+    "construction_interval": [
+      0.0,
+      0.0004284016649590745
+    ],
+    "digest": "2681b131e88974d2da1dc3afddb339650b9774c6d5b6e12db06c8907206a58a3",
+    "missing_proof_reasons": [
+      "exact_construction_root_enclosure",
+      "represented_output_proof",
+      "robust_predicate_enclosure"
+    ],
+    "mutation_ready": false,
+    "operation": "difference",
+    "output_interval": [
+      0.0,
+      1.1920931086706375e-7
+    ],
+    "publication_ready": false,
+    "stitching_interval": [
+      0.0,
+      3.278444182797104e-11
+    ],
+    "version": 1,
+    "volume_interval": [
+      0.0,
+      2.375339508420283e-13
+    ]
+  }
+]

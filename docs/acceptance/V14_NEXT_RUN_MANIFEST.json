@@ -1,0 +1,174 @@
+{
+  "manifest_version": 1,
+  "milestone": "v14-next-run",
+  "status": "preparation-only",
+  "prepared_utc": "2026-11-01T01:46:54.9607570Z",
+  "candidate": {
+    "package": "ezee-3d-0.1.0-dev-alpha-responsive-v14-verified-20261031",
+    "archive": "artifacts/ezee-3d-0.1.0-dev-alpha-responsive-v14-verified-20261031.zip",
+    "archive_sha256": "b579451bfea964bc2571aec59f19e2914eb478b154e7c9810c5a857db7e78533",
+    "source_binary_root": "target/release",
+    "cli": {
+      "path": "target/release/ezee.exe",
+      "sha256": "932c155ade7f1aad93ac6872cd79e3e86d6a634ea400712609fcecef02b13012"
+    },
+    "native_app": {
+      "path": "target/release/ezee-app.exe",
+      "sha256": "325e1a09e818342881698ce0b3b4759599a7b20f6f88829baf6faf5c475a22fb"
+    },
+    "native_schema": 21,
+    "command_count": 92,
+    "native_action_count": 51,
+    "registry_entry_count": 143,
+    "verification": "artifacts/verify alpha responsive-v14-verified 20261031/verification.json"
+  },
+  "host": {
+    "evidence": "artifacts/v14-next-run-preparation-20261101/host-evidence.json",
+    "evidence_sha256": "a85eaa54fd99ba5d91ee4c2882e34ceb9fa30beb0d16acab47fa69444d38459d",
+    "windows": "Microsoft Windows 10 Pro 10.0.19045 (build 19045), 64-bit",
+    "cpu": "Intel(R) Core(TM) i9-10980XE CPU @ 3.00GHz, 18 cores / 36 logical processors",
+    "ram_bytes": 68405411840,
+    "gpu": "NVIDIA GeForce RTX 3090 Ti",
+    "driver_wmi": "32.0.15.7247",
+    "driver_nvidia_smi": "572.47",
+    "vram_mib_nvidia_smi": 24564,
+    "display_observation": "1920x1080 was reported for the NVIDIA adapter; display scale and monitor layout must be recorded during the native run",
+    "support_boundary": "Observed reference configuration only; no minimum OS, GPU, VRAM, driver, or FPS guarantee is established."
+  },
+  "prior_attempt": {
+    "evidence": "artifacts/native-cua-attempt-v14-20261101.json",
+    "status": "not-observed",
+    "input_sent": false,
+    "native_os_input_verified": false,
+    "native_screen_reader_verified": false,
+    "semantic_workflow_observed": false,
+    "reason": "Window capture timed out and the accessibility tree exposed only window chrome; Tab activation failed before any editor input was delivered."
+  },
+  "run_matrix": [
+    {
+      "profile": "3ds Max",
+      "native_input": "open",
+      "screen_reader": "open",
+      "expert_workflow": "open",
+      "agent_human_parity": "open",
+      "performance_fps": "open",
+      "reviewer": "",
+      "run_directory": "artifacts/v14-acceptance-YYYYMMDD-HHmm/3ds-max"
+    },
+    {
+      "profile": "Blender",
+      "native_input": "open",
+      "screen_reader": "open",
+      "expert_workflow": "open",
+      "agent_human_parity": "open",
+      "performance_fps": "open",
+      "reviewer": "",
+      "run_directory": "artifacts/v14-acceptance-YYYYMMDD-HHmm/blender"
+    },
+    {
+      "profile": "Maya",
+      "native_input": "open",
+      "screen_reader": "open",
+      "expert_workflow": "open",
+      "agent_human_parity": "open",
+      "performance_fps": "open",
+      "reviewer": "",
+      "run_directory": "artifacts/v14-acceptance-YYYYMMDD-HHmm/maya"
+    }
+  ],
+  "support_matrix": [
+    {
+      "id": "win10-reference-nvidia",
+      "windows": "10.0.19045 x64",
+      "adapter": "RTX 3090 Ti / driver 572.47",
+      "backend": "Vulkan (prior reference evidence; must be logged per run)",
+      "inventory": "observed",
+      "candidate_acceptance": "open",
+      "required_for_support_decision": true,
+      "evidence": [],
+      "claim": "reference configuration; no minimum requirement established"
+    },
+    {
+      "id": "win11-reference-nvidia",
+      "windows": "Windows 11 x64; exact build to record",
+      "adapter": "NVIDIA adapter and driver to record",
+      "backend": "to record",
+      "inventory": "unavailable",
+      "candidate_acceptance": "unrun",
+      "required_for_support_decision": false,
+      "evidence": [],
+      "claim": "proposed additional target; no support claim until run and maintainer decision"
+    },
+    {
+      "id": "win10-lower-memory-or-integrated",
+      "windows": "Windows 10 x64; exact build to record",
+      "adapter": "lower-memory discrete or integrated adapter; model, VRAM/shared-memory behavior, and driver to record",
+      "backend": "to record",
+      "inventory": "unavailable",
+      "candidate_acceptance": "unrun",
+      "required_for_support_decision": true,
+      "evidence": [],
+      "claim": "hardware-floor investigation; the floor remains undecided until observed acceptance evidence exists"
+    },
+    {
+      "id": "windows-alternative-backend",
+      "windows": "tested Windows build to record",
+      "adapter": "tested adapter and driver to record",
+      "backend": "wgpu backend other than the reference Vulkan path; chosen backend to record",
+      "inventory": "unavailable",
+      "candidate_acceptance": "unrun",
+      "required_for_support_decision": false,
+      "evidence": [],
+      "claim": "exploratory backend parity only; no supported backend added by this plan"
+    }
+  ],
+  "support_decisions": {
+    "minimum_windows_build": null,
+    "minimum_gpu_driver_vram": null,
+    "supported_backends": [],
+    "windows_11_support": "undecided",
+    "distribution_location": null,
+    "public_issue_tracker": null,
+    "private_security_contact": null,
+    "update_and_withdrawal_policy": null,
+    "maintainer_response_policy": null,
+    "owner": null,
+    "reviewed_utc": null
+  },
+  "publication_signoff": {
+    "native_input": {"accepted": false, "reviewer": null, "evidence": []},
+    "screen_reader": {"accepted": false, "reviewer": null, "evidence": []},
+    "expert_workflow": {"accepted": false, "reviewer": null, "evidence": []},
+    "agent_human_parity": {"accepted": false, "reviewer": null, "evidence": []},
+    "qualified_performance": {"accepted": false, "reviewer": null, "evidence": []},
+    "support_policy": {"accepted": false, "reviewer": null, "evidence": []},
+    "fresh_package_verification": {"accepted": false, "reviewer": null, "evidence": []},
+    "independent_exit_review": {"accepted": false, "reviewer": null, "evidence": []},
+    "external_publication": {"authorized": false, "published": false, "url": null}
+  },
+  "candidate_change_rule": "Copy this preparation manifest into a new run directory, bind every identity to the selected candidate, and rerun required acceptance after any binary/SDK change. V14 evidence does not establish acceptance for a later integration. Retain the original records.",
+  "required_evidence": [
+    "real Windows pointer and keyboard delivery with semantic before/after observations",
+    "NVDA and Narrator traversal when available; record unavailable environments as open limitations, never as accepted results",
+    "ten-minute Max, Blender, and Maya expert reviews with severity disposition",
+    "human draft versus agent read, dry-run, ui_busy, stale revision, rediscovery, commit, undo/redo, and journal replay sequence",
+    "reference-machine native startup, pointer-to-visible-change latency, presentation FPS, edit latency, save responsiveness, and render-startup measurements",
+    "support and publication decision based on tested compatibility evidence"
+  ],
+  "public_alpha_gates_complete": false,
+  "open_reasons": [
+    "native semantic input has not been observed",
+    "screen-reader traversal and announcements have not been observed",
+    "Max, Blender, and Maya expert reviews are pending",
+    "agent/human parity run is pending",
+    "presentation FPS, pointer latency, interactive startup, and responsiveness acceptance are pending",
+    "minimum supported OS/GPU and public support/publication decisions are pending"
+  ],
+  "artifacts": [
+    "docs/acceptance/V14_NATIVE_HUMAN_AGENT_CHECKLIST.md",
+    "docs/acceptance/V14_NEXT_RUN_PLAN.md",
+    "artifacts/v14-next-run-preparation-20261101/host-evidence.json",
+    "artifacts/native-cua-attempt-v14-20261101.json",
+    "artifacts/verify alpha responsive-v14-verified 20261031/verification.json"
+  ]
+}

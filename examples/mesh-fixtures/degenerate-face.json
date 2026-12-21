@@ -1,0 +1,40 @@
+{
+  "name": "Collinear triangle",
+  "vertices": [
+    {
+      "id": 1,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "position": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 3,
+      "position": [
+        2,
+        0,
+        0
+      ]
+    }
+  ],
+  "faces": [
+    {
+      "id": 4,
+      "vertices": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "next_component_id": 5
+}

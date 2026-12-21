@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "operation": "difference",
+  "classification_interval": {"lower": 0.0, "upper": 0.00000125},
+  "construction_interval": {"lower": 0.0, "upper": 0.0000025},
+  "stitching_interval": {"lower": 0.0, "upper": 0.00000075},
+  "volume_interval": {"lower": 0.0, "upper": 0.000004},
+  "output_interval": {"lower": 0.0, "upper": 0.0000035},
+  "checks": 37,
+  "missing_proofs": [
+    "exact_construction_root_enclosure",
+    "represented_output_proof",
+    "robust_predicate_enclosure"
+  ],
+  "complete": false,
+  "certified": false,
+  "publication_ready": false,
+  "mutation_ready": false,
+  "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+}

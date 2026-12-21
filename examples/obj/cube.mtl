@@ -1,0 +1,4 @@
+# Original EZEE fixture; licensed under this repository's MIT license.
+newmtl Teal
+Kd 0.035 0.3 0.38
+Ns 40

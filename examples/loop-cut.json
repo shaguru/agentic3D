@@ -1,0 +1,10 @@
+[
+  {
+    "command": "mesh.loop_cut",
+    "args": {
+      "object_id": 1,
+      "edge": { "from": 1, "to": 5 },
+      "position": 0.6
+    }
+  }
+]

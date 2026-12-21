@@ -1,0 +1,8 @@
+{
+  "cube_size_m": 2.0,
+  "source_face_index": 1,
+  "extrude_distance_m": 0.25,
+  "bevel_width_m": 0.05,
+  "bevel_segments": 2,
+  "render": {"width": 48, "height": 32, "samples": 2, "max_bounces": 2, "seed": 37}
+}

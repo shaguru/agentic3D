@@ -1,0 +1,72 @@
+{
+  "name": "Three faces share edge 1-2",
+  "vertices": [
+    {
+      "id": 1,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "position": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 3,
+      "position": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": 4,
+      "position": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "id": 5,
+      "position": [
+        0,
+        0,
+        2
+      ]
+    }
+  ],
+  "faces": [
+    {
+      "id": 6,
+      "vertices": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 7,
+      "vertices": [
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "id": 8,
+      "vertices": [
+        1,
+        2,
+        5
+      ]
+    }
+  ],
+  "next_component_id": 9
+}

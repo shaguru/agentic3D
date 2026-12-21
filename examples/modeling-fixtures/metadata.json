@@ -1,0 +1,635 @@
+{
+  "version": 1,
+  "description": "Deterministic modeling acceptance fixtures. Each command file is a plain array accepted by `ezee run` against a new empty project. Prefix lengths are one-based and include the command at the checkpoint.",
+  "fixtures": [
+    {
+      "id": "beveled-prop",
+      "title": "Beveled recessed prop",
+      "commands": "beveled-prop.json",
+      "starting_primitive": "scene.create_cube",
+      "description": "Shape a 2.8 x 1.8 x 0.7 m cube source, round every outer edge with three segments, inset and recess the top panel, project UV0 and assign PBR paint.",
+      "checkpoints": [
+        {
+          "after_command": 1,
+          "label": "Cube source",
+          "object_id": 1,
+          "expected": {
+            "digest": "ce5328cd0b647ef4f345e0437518ccb8f97243e7b5816287a81f4f7d010c2439",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 12,
+              "faces": 6,
+              "triangles": 12,
+              "vertices": 8
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 12,
+              "faces": 6,
+              "triangles": 12,
+              "vertices": 8
+            }
+          }
+        },
+        {
+          "after_command": 3,
+          "label": "Source scaled to 2.8 x 1.8 x 0.7 m",
+          "object_id": 1,
+          "expected": {
+            "digest": "e1511a1cc6c5f27cf0d9a6420a2dc709412b7dee4bdc7d242d76e215a37cb67a",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 12,
+              "faces": 6,
+              "triangles": 12,
+              "vertices": 8
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 12,
+              "faces": 6,
+              "triangles": 12,
+              "vertices": 8
+            }
+          }
+        },
+        {
+          "after_command": 5,
+          "label": "Three-segment rounded outer edges",
+          "object_id": 1,
+          "expected": {
+            "digest": "9ed231a989c873b2f59fed332e65b7b07cfd65e5cf9084b353dc803aadb4b287",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 120,
+              "faces": 50,
+              "triangles": 140,
+              "vertices": 72
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 120,
+              "faces": 50,
+              "triangles": 140,
+              "vertices": 72
+            }
+          }
+        },
+        {
+          "after_command": 7,
+          "label": "Top panel inset 0.16 m",
+          "object_id": 1,
+          "expected": {
+            "digest": "6e037c131130f1254f880bbac0e6bd76b4fe780bfc0e1316f2a89e171c85b6bd",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 128,
+              "faces": 54,
+              "triangles": 148,
+              "vertices": 76
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 128,
+              "faces": 54,
+              "triangles": 148,
+              "vertices": 76
+            }
+          }
+        },
+        {
+          "after_command": 9,
+          "label": "Panel recessed 0.08 m",
+          "object_id": 1,
+          "expected": {
+            "digest": "bbb7a64860f8f20fa1c7fcaa8d66b76e3dc0077f282e6f932c553b15f91f199d",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 136,
+              "faces": 58,
+              "triangles": 156,
+              "vertices": 80
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 136,
+              "faces": 58,
+              "triangles": 156,
+              "vertices": 80
+            }
+          }
+        },
+        {
+          "after_command": 13,
+          "label": "Finished model with frozen 192 x 128 render setup",
+          "object_id": 1,
+          "expected": {
+            "digest": "565d348856708813be524e86f0377bce5d957fc4f0357e99e48f04368e837a62",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 136,
+              "faces": 58,
+              "triangles": 156,
+              "vertices": 80
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 136,
+              "faces": 58,
+              "triangles": 156,
+              "vertices": 80
+            }
+          }
+        }
+      ],
+      "expected_stats": {
+        "source": {
+          "boundary_edges": 0,
+          "edges": 136,
+          "faces": 58,
+          "triangles": 156,
+          "vertices": 80
+        },
+        "evaluated": {
+          "boundary_edges": 0,
+          "edges": 136,
+          "faces": 58,
+          "triangles": 156,
+          "vertices": 80
+        }
+      },
+      "expected_digest": "565d348856708813be524e86f0377bce5d957fc4f0357e99e48f04368e837a62",
+      "known_limitations": [
+        "The canonical fixture intentionally keeps its frozen bevel-first command order. The separate five-command bevel-after-recess regression now supports rounding the twelve original convex outer cube edges after inset and recess; plain all-edge bevel includes cavity/concave rims and remains outside that supported selection."
+      ],
+      "human_steps": [
+        "Create a size-2 cube; select all eight vertices and scale locally [1.4,0.9,0.35].",
+        "Return to object selection; bevel all edges width0.06, segments3, profile0.5.",
+        "Select top descendant face378; inset0.16. Select cap555; extrude-0.08.",
+        "Project UV0, assign Prop Paint and use the frozen render camera."
+      ],
+      "digest": "565d348856708813be524e86f0377bce5d957fc4f0357e99e48f04368e837a62",
+      "known_limits": [
+        "The canonical fixture intentionally keeps its frozen bevel-first command order. The separate five-command bevel-after-recess regression now supports rounding the twelve original convex outer cube edges after inset and recess; plain all-edge bevel includes cavity/concave rims and remains outside that supported selection."
+      ]
+    },
+    {
+      "id": "handle",
+      "title": "Hard-surface handle",
+      "commands": "handle.json",
+      "starting_primitive": "scene.create_cylinder",
+      "description": "Model a 24-sided mechanical grip with four longitudinal bands, inset shoulders, two extended axle caps and machined one-segment chamfers, then rotate it horizontally.",
+      "checkpoints": [
+        {
+          "after_command": 1,
+          "label": "24-sided capped grip cylinder",
+          "object_id": 1,
+          "expected": {
+            "digest": "c13af97b44706ab4c98c1e5493262a54cc213e8036e05266bb966baf13abdc58",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 120,
+              "faces": 50,
+              "triangles": 140,
+              "vertices": 72
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 120,
+              "faces": 50,
+              "triangles": 140,
+              "vertices": 72
+            }
+          }
+        },
+        {
+          "after_command": 5,
+          "label": "Two added circumferential support loops",
+          "object_id": 1,
+          "expected": {
+            "digest": "0c5e786a0406bccc5739835e5eb6e319cf6ce9744506274d9f4e85203451d3cd",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 216,
+              "faces": 98,
+              "triangles": 236,
+              "vertices": 120
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 216,
+              "faces": 98,
+              "triangles": 236,
+              "vertices": 120
+            }
+          }
+        },
+        {
+          "after_command": 7,
+          "label": "Both axle shoulders inset 0.08 m",
+          "object_id": 1,
+          "expected": {
+            "digest": "821a071f294a8e8e680e3aab0d3df6be38c4f6cb355d9007dd204166a66da7b2",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 312,
+              "faces": 146,
+              "triangles": 332,
+              "vertices": 168
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 312,
+              "faces": 146,
+              "triangles": 332,
+              "vertices": 168
+            }
+          }
+        },
+        {
+          "after_command": 9,
+          "label": "Two outward axle caps",
+          "object_id": 1,
+          "expected": {
+            "digest": "3c4e5567de51f8e5bfd2b5275a0758cc85c19f16536a8f4d1e0f649a77b465c2",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 408,
+              "faces": 194,
+              "triangles": 428,
+              "vertices": 216
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 408,
+              "faces": 194,
+              "triangles": 428,
+              "vertices": 216
+            }
+          }
+        },
+        {
+          "after_command": 11,
+          "label": "Machined 0.025 m flat chamfers",
+          "object_id": 1,
+          "expected": {
+            "digest": "d4620f18f89e0eb861a834656ef7a9cd487c85df99b9c682efbe76181b2e0bf5",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 2304,
+              "faces": 1322,
+              "triangles": 1964,
+              "vertices": 984
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 2304,
+              "faces": 1322,
+              "triangles": 1964,
+              "vertices": 984
+            }
+          }
+        },
+        {
+          "after_command": 15,
+          "label": "Finished model with frozen 192 x 128 render setup",
+          "object_id": 1,
+          "expected": {
+            "digest": "787474de887c322645e768fd805ff629e0e2b8f2c4a2bd831350f22dcd0276ce",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 2304,
+              "faces": 1322,
+              "triangles": 1964,
+              "vertices": 984
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 2304,
+              "faces": 1322,
+              "triangles": 1964,
+              "vertices": 984
+            }
+          }
+        }
+      ],
+      "expected_stats": {
+        "source": {
+          "boundary_edges": 0,
+          "edges": 2304,
+          "faces": 1322,
+          "triangles": 1964,
+          "vertices": 984
+        },
+        "evaluated": {
+          "boundary_edges": 0,
+          "edges": 2304,
+          "faces": 1322,
+          "triangles": 1964,
+          "vertices": 984
+        }
+      },
+      "expected_digest": "787474de887c322645e768fd805ff629e0e2b8f2c4a2bd831350f22dcd0276ce",
+      "known_limitations": [
+        "The intended machined chamfer is a one-segment all-edge bevel. Rounded all-edge bevel cannot traverse the coplanar support-loop edges; exploratory rounded selected-end-rim bevels also reject derived faces on this cylinder. No radial resolution was reduced."
+      ],
+      "human_steps": [
+        "Create radius0.35, depth3 cylinder with24 radial and2 height segments, capped.",
+        "Select edge1-25 and loop-cut at0.5; repeat on25-49.",
+        "Select caps121/122; inset0.08. Select resulting caps; extrude individually0.18.",
+        "Return to object selection; bevel all edges0.025 with1 segment, profile0.5.",
+        "Rotate object Y90 degrees, move Z0.5, assign Handle Metal and use frozen camera."
+      ],
+      "digest": "787474de887c322645e768fd805ff629e0e2b8f2c4a2bd831350f22dcd0276ce",
+      "known_limits": [
+        "The intended machined chamfer is a one-segment all-edge bevel. Rounded all-edge bevel cannot traverse the coplanar support-loop edges; exploratory rounded selected-end-rim bevels also reject derived faces on this cylinder. No radial resolution was reduced."
+      ]
+    },
+    {
+      "id": "chair",
+      "title": "Simple chair",
+      "commands": "chair.json",
+      "starting_primitive": "scene.create_plane",
+      "description": "Turn a plane into a closed chair with loop grids, four legs and a backrest; inset the central seat, raise it, round its four top edges, then assign a PBR material.",
+      "checkpoints": [
+        {
+          "after_command": 1,
+          "label": "Plane source",
+          "object_id": 1,
+          "expected": {
+            "digest": "a29c7cd0a3186e0d9547f344941a2a1c98fc0a5fa8b360e9b1d311488f0604ae",
+            "source_stats": {
+              "boundary_edges": 4,
+              "edges": 4,
+              "faces": 1,
+              "triangles": 2,
+              "vertices": 4
+            },
+            "evaluated_stats": {
+              "boundary_edges": 4,
+              "edges": 4,
+              "faces": 1,
+              "triangles": 2,
+              "vertices": 4
+            }
+          }
+        },
+        {
+          "after_command": 4,
+          "label": "Seat shell extruded 0.18 m",
+          "object_id": 1,
+          "expected": {
+            "digest": "db4306555f81537908f1966b5d9906d1170190c4ad3bc932033b923899c5e2fe",
+            "source_stats": {
+              "boundary_edges": 4,
+              "edges": 12,
+              "faces": 5,
+              "triangles": 10,
+              "vertices": 8
+            },
+            "evaluated_stats": {
+              "boundary_edges": 4,
+              "edges": 12,
+              "faces": 5,
+              "triangles": 10,
+              "vertices": 8
+            }
+          }
+        },
+        {
+          "after_command": 6,
+          "label": "Underside closed",
+          "object_id": 1,
+          "expected": {
+            "digest": "e7ff0614f7897602d03404320a25d2e46b94df422c1d72dce2e955246c8c62cd",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 12,
+              "faces": 6,
+              "triangles": 12,
+              "vertices": 8
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 12,
+              "faces": 6,
+              "triangles": 12,
+              "vertices": 8
+            }
+          }
+        },
+        {
+          "after_command": 10,
+          "label": "Two-by-two support cuts",
+          "object_id": 1,
+          "expected": {
+            "digest": "457762da5af1c408820d33dc0a6dba2e71a8fd8b9c01af8a02865b28397f88e2",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 60,
+              "faces": 30,
+              "triangles": 60,
+              "vertices": 32
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 60,
+              "faces": 30,
+              "triangles": 60,
+              "vertices": 32
+            }
+          }
+        },
+        {
+          "after_command": 18,
+          "label": "Perimeter rails at +/-0.78 m",
+          "object_id": 1,
+          "expected": {
+            "digest": "397093c80662c70bcb262cc1301340985e5167a594cad10d79e3817ee1d6def3",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 60,
+              "faces": 30,
+              "triangles": 60,
+              "vertices": 32
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 60,
+              "faces": 30,
+              "triangles": 60,
+              "vertices": 32
+            }
+          }
+        },
+        {
+          "after_command": 20,
+          "label": "Four individual legs downward 0.8 m",
+          "object_id": 1,
+          "expected": {
+            "digest": "ca75e15834303ac0afcc67ca86f706e6cf5fcd8d5031b3737f8918d179189bfe",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 92,
+              "faces": 46,
+              "triangles": 92,
+              "vertices": 48
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 92,
+              "faces": 46,
+              "triangles": 92,
+              "vertices": 48
+            }
+          }
+        },
+        {
+          "after_command": 22,
+          "label": "Rear strip extruded upward 1.25 m",
+          "object_id": 1,
+          "expected": {
+            "digest": "8722f3dcad5e0dbf751d245b270c5f4ee031fefd50d903fab6af03add0b6b79c",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 108,
+              "faces": 54,
+              "triangles": 108,
+              "vertices": 56
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 108,
+              "faces": 54,
+              "triangles": 108,
+              "vertices": 56
+            }
+          }
+        },
+        {
+          "after_command": 24,
+          "label": "Central seat inset 0.08 m",
+          "object_id": 1,
+          "expected": {
+            "digest": "f4805102997d65f71b99a81824b3aff8e84c44a16d53cb5b5f1b790de2688b56",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 116,
+              "faces": 58,
+              "triangles": 116,
+              "vertices": 60
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 116,
+              "faces": 58,
+              "triangles": 116,
+              "vertices": 60
+            }
+          }
+        },
+        {
+          "after_command": 26,
+          "label": "Seat raised 0.10 m",
+          "object_id": 1,
+          "expected": {
+            "digest": "77a0c8c7b6bdc997f97bf1e034e7a4c1f7c32394d4f905c20e639bef9c41a696",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 124,
+              "faces": 62,
+              "triangles": 124,
+              "vertices": 64
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 124,
+              "faces": 62,
+              "triangles": 124,
+              "vertices": 64
+            }
+          }
+        },
+        {
+          "after_command": 28,
+          "label": "Four seat top edges rounded 0.025 m, 3 segments",
+          "object_id": 1,
+          "expected": {
+            "digest": "390878fad577bd2b301bdaccfcd250934b1ff8e8fedc3d007169bb59e89b6373",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 148,
+              "faces": 74,
+              "triangles": 148,
+              "vertices": 76
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 148,
+              "faces": 74,
+              "triangles": 148,
+              "vertices": 76
+            }
+          }
+        },
+        {
+          "after_command": 31,
+          "label": "Finished model with frozen 192 x 128 render setup",
+          "object_id": 1,
+          "expected": {
+            "digest": "645153d05969dfba28035cc944e7d4a2f4faad92ded6c021ce1b6e76af42862b",
+            "source_stats": {
+              "boundary_edges": 0,
+              "edges": 148,
+              "faces": 74,
+              "triangles": 148,
+              "vertices": 76
+            },
+            "evaluated_stats": {
+              "boundary_edges": 0,
+              "edges": 148,
+              "faces": 74,
+              "triangles": 148,
+              "vertices": 76
+            }
+          }
+        }
+      ],
+      "expected_stats": {
+        "source": {
+          "boundary_edges": 0,
+          "edges": 148,
+          "faces": 74,
+          "triangles": 148,
+          "vertices": 76
+        },
+        "evaluated": {
+          "boundary_edges": 0,
+          "edges": 148,
+          "faces": 74,
+          "triangles": 148,
+          "vertices": 76
+        }
+      },
+      "expected_digest": "645153d05969dfba28035cc944e7d4a2f4faad92ded6c021ce1b6e76af42862b",
+      "known_limitations": [
+        "The chair starts open and is explicitly closed with Fill Holes after its first extrusion. Component source-ID selection remains scripted in native smoke; native OS pointer/keyboard acceptance is separate.",
+        "Bevel rounds only the four convex top edges of the raised central seat. Legs, outer seat rails, and the backrest retain square edges; this fixture does not claim a general all-edge chair bevel."
+      ],
+      "human_steps": [
+        "Create a 2 x 2 plane; extrude face 5 by 0.18 and fill underside boundary 1-2-4-3.",
+        "Add 2 loop cuts on 1-2 and 2 on 1-3, slide 0.",
+        "Move the four inner rail selections by +/-0.44666666 along X/Y to place rails at +/-0.78.",
+        "Select underside corner faces 67,69,73,75; extrude individually 0.8 in local direction [0,0,-1].",
+        "Select rear top faces 58,61,64; region-extrude upward 1.25.",
+        "Select central seat face 62; inset 0.08. Select cap 139; extrude upward 0.10.",
+        "Select raised seat top edges 140-141,141-142,142-143,140-143; bevel width 0.025, 3 segments, profile 0.5. Assign Chair Paint."
+      ],
+      "digest": "645153d05969dfba28035cc944e7d4a2f4faad92ded6c021ce1b6e76af42862b",
+      "known_limits": [
+        "The chair starts open and is explicitly closed with Fill Holes after its first extrusion. Component source-ID selection remains scripted in native smoke; native OS pointer/keyboard acceptance is separate.",
+        "Bevel rounds only the four convex top edges of the raised central seat. Legs, outer seat rails, and the backrest retain square edges; this fixture does not claim a general all-edge chair bevel."
+      ]
+    }
+  ]
+}

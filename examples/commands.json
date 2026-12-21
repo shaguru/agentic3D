@@ -1,0 +1,7 @@
+[
+  {"command":"scene.select_object","args":{"id":1}},
+  {"command":"mesh.extrude","args":{"object_id":1,"face_ids":[10],"distance":0.4}},
+  {"command":"mesh.inset","args":{"object_id":1,"face_ids":[9],"amount":0.2}},
+  {"command":"material.create","args":{"material":{"name":"Ocean","base_color":[0.03,0.28,0.38,1.0],"metallic":0.3,"roughness":0.4}}},
+  {"command":"material.assign","args":{"object_id":1,"material":"Ocean"}}
+]

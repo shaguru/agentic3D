@@ -1,0 +1,984 @@
+{
+  "schema_version": 1,
+  "kind": "general_boolean_g0_g1_fixture_manifest",
+  "status": "numerical_event_subcontract_frozen_full_G0_G1_open",
+  "date": "2026-11-04",
+  "contract": {
+    "numerical_document": "GENERAL_BOOLEAN_NUMERICAL_CONTRACT.md",
+    "decision_document": "../decisions/0045-general-boolean-construction-and-event-identity.md",
+    "source_coordinate_type": "finite_ieee754_binary32_promoted_exactly_to_f64",
+    "predicate_claim": "exact_sign_of_represented_source_values; not exact_constructed_points",
+    "implemented_event_coordinate_type": "guarded_f64_no_binary32_output_mesh",
+    "implemented_tolerance_formula": "tau=max(diagonal_left,diagonal_right,1)*1e-9",
+    "implemented_event_error_budget": "E_guard<=tau/8",
+    "implemented_distinct_event_separation": "distinct_unresolved_support_keys_with_distance<=tau_reject",
+    "implemented_event_identity": "operand_and_vertex_or_sorted_corner_edge_or_face_triangle_interior_support_pair",
+    "implemented_event_id_order": "deterministic_candidate_traversal_with_BTreeMap_reuse; no_final_post_sort",
+    "empty_result_policy": "future_structured_failure_after_qualification; unsupported_contact_takes_precedence",
+    "coplanar_policy": "current_event_constructor_rejects_any_coplanar_overlap_pair",
+    "tangent_policy": "current_event_constructor_rejects_any_tangent_pair",
+    "distance_only_welding": false,
+    "future_output_proposal": {
+      "status": "proposal_only_G3_quantization_open",
+      "B": "max(2*U,128*2^-52*(M+L),1e-12*L)",
+      "D_feature": "8*B",
+      "D_merge": "2*B",
+      "relationship_to_G1": "B_can_exceed_tau; must_not_relax_implemented_tau_over_8",
+      "R32": "Euclidean_norm_of_p_minus_f64(f32(p))"
+    },
+    "constrained_triangulation": {
+      "status": "algorithm_and_dependency_unselected_full_G0_open",
+      "required": "canonical_PSLG_constraints_multiple_loops_holes_robust_predicates_deterministic_ties_license_review"
+    }
+  },
+  "analytic_invariants": [
+    {
+      "id": "volume_union_intersection",
+      "formula": "V(union)+V(intersection)=V(left)+V(right)",
+      "applies_to": [
+        "accepted_union",
+        "accepted_intersection"
+      ]
+    },
+    {
+      "id": "volume_difference_intersection",
+      "formula": "V(left_difference_right)+V(intersection)=V(left)",
+      "applies_to": [
+        "accepted_difference"
+      ]
+    },
+    {
+      "id": "closed_output",
+      "formula": "every_undirected_edge_has_two_opposite_uses",
+      "applies_to": [
+        "accepted_result"
+      ]
+    },
+    {
+      "id": "source_preservation",
+      "formula": "source_bytes_and_scene_state_unchanged_on_success_or_failure_before_commit",
+      "applies_to": [
+        "all_fixtures"
+      ]
+    },
+    {
+      "id": "event_replay",
+      "formula": "same_input_and_options_produce_identical_event_ids_provenance_and_bytes",
+      "applies_to": [
+        "all_constructed_fixtures"
+      ]
+    },
+    {
+      "id": "empty_result_policy",
+      "formula": "qualified_empty_set_is_structured_failure; unsupported_contact_or_ambiguity_is_not_empty",
+      "applies_to": [
+        "future_result_policy_fixtures"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "transverse",
+      "stage": "G1",
+      "description": "non-coplanar positive-length surface crossings that may construct shared events"
+    },
+    {
+      "id": "separated_and_nested",
+      "stage": "G1_source_qualification_and_future_result_reference",
+      "description": "no-intersection cases requiring disjoint-component or shell-containment qualification"
+    },
+    {
+      "id": "contact_and_coplanar",
+      "stage": "G0/G1",
+      "description": "tangent, coincident, or positive-area coplanar cases that remain explicit failures"
+    },
+    {
+      "id": "representability_and_ambiguity",
+      "stage": "G0_G1_guards_and_open_G3_output_proposal",
+      "description": "binary32 spacing, translation, conditioning, and near-contact guards"
+    },
+    {
+      "id": "source_qualification",
+      "stage": "G0/G1",
+      "description": "malformed, open, non-planar, degenerate, or self-intersecting source rejection"
+    },
+    {
+      "id": "identity_and_attributes",
+      "stage": "G1",
+      "description": "support-key reuse, deterministic ordering, provenance, UV seams, and materials"
+    },
+    {
+      "id": "budget_and_atomicity",
+      "stage": "G0/G1",
+      "description": "deterministic work limits, cancellation, and no-partial-commit behavior"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "disjoint_unit_cubes",
+      "category": "separated_and_nested",
+      "sources": {
+        "left": {
+          "kind": "outward_box",
+          "min_f32": [
+            0,
+            0,
+            0
+          ],
+          "max_f32": [
+            1,
+            1,
+            1
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        },
+        "right": {
+          "kind": "outward_box",
+          "min_f32": [
+            3,
+            0,
+            0
+          ],
+          "max_f32": [
+            4,
+            1,
+            1
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        }
+      },
+      "analytic": {
+        "left_volume": 1.0,
+        "right_volume": 1.0,
+        "intersection_volume": 0.0,
+        "union_volume": 2.0,
+        "left_difference_right_volume": 1.0,
+        "pair_class_expectation": "all_cross_pairs_disjoint"
+      },
+      "required_evidence": [
+        "volume_union_intersection",
+        "closed_output",
+        "empty_result_policy"
+      ],
+      "future_result_reference": {
+        "union": "accepted_after_disconnected_component_qualification",
+        "intersection": "empty_result_failure",
+        "difference": "accepted_left_volume_1"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "All cross pairs disjoint; event ledger has zero transverse segments/events. No empty mesh returned."
+    },
+    {
+      "id": "axis_aligned_transverse_overlap",
+      "category": "transverse",
+      "sources": {
+        "left": {
+          "kind": "outward_box",
+          "min_f32": [
+            0,
+            0,
+            0
+          ],
+          "max_f32": [
+            2,
+            2,
+            2
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        },
+        "right": {
+          "kind": "outward_box",
+          "min_f32": [
+            1,
+            1,
+            1
+          ],
+          "max_f32": [
+            3,
+            3,
+            3
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        }
+      },
+      "analytic": {
+        "left_volume": 8.0,
+        "right_volume": 8.0,
+        "intersection_volume": 1.0,
+        "union_volume": 15.0,
+        "left_difference_right_volume": 7.0,
+        "cross_pair_classes": [
+          "transverse",
+          "possible_tangent_on_fan_boundaries"
+        ]
+      },
+      "required_evidence": [
+        "volume_union_intersection",
+        "volume_difference_intersection",
+        "event_replay"
+      ],
+      "future_result_reference": {
+        "union": "analytic_volume_15; box_path_supported; general_path_may_conservatively_reject_pair_contact",
+        "intersection": "analytic_volume_1; box_path_supported; no_general_mesh_claim",
+        "difference": "analytic_volume_7; box_path_supported; no_general_mesh_claim"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "At least one transverse pair; current event ledger may reject incidental pair-level tangent or unresolved support. Acceptance is never inferred from analytic volume alone."
+    },
+    {
+      "id": "rotated_transverse_cube",
+      "category": "transverse",
+      "sources": {
+        "left": {
+          "kind": "outward_box",
+          "min_f32": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "max_f32": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        },
+        "right": {
+          "kind": "affine_transformed_box",
+          "base": {
+            "kind": "outward_box",
+            "min_f32": [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "max_f32": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "faces": "persisted_first_corner_outward_quad_fans",
+            "corner_uv0": "optional_explicit_per_corner"
+          },
+          "matrix_f32_bits": [
+            [
+              "0x3f74d063",
+              "0xbe95b1be",
+              "0x00000000"
+            ],
+            [
+              "0x3e95b1be",
+              "0x3f74d063",
+              "0x00000000"
+            ],
+            [
+              "0x00000000",
+              "0x00000000",
+              "0x3f800000"
+            ]
+          ],
+          "translation_f32": [
+            0.375,
+            0.125,
+            0.25
+          ],
+          "evaluation": "exact_rational_dot_of_represented_coefficients_then_one_round_to_nearest_ties_even_f32"
+        }
+      },
+      "analytic": {
+        "left_volume": 1.0,
+        "right_volume": "exact_rational_volume_of_persisted_transformed_f32_vertices; not_assumed_1",
+        "intersection_volume": "strictly_positive_less_than_each_source_volume",
+        "union_volume": "Vleft+Vright-Vintersection",
+        "difference_volume": "Vleft-Vintersection",
+        "pair_class_expectation": "at_least_one_transverse; unsupported_or_ambiguous_pairs_must_not_be_ignored",
+        "oracle": "independent_exact_rational_polyhedral_volume_of_actual_stored_coordinates"
+      },
+      "required_evidence": [
+        "event_replay",
+        "closed_output",
+        "volume_union_intersection"
+      ],
+      "future_result_reference": {
+        "union": "accepted_only_if_constructed_events_and_output_qualification_pass",
+        "intersection": "accepted_only_if_constructed_events_and_output_qualification_pass",
+        "difference": "accepted_only_if_constructed_events_and_output_qualification_pass"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Exercise guarded transverse event construction when all pair/support guards pass, otherwise explicit conservative rejection. Rotation does not waive contact/ambiguity guards."
+    },
+    {
+      "id": "nested_cubes",
+      "category": "separated_and_nested",
+      "sources": {
+        "left": {
+          "kind": "outward_box",
+          "min_f32": [
+            0,
+            0,
+            0
+          ],
+          "max_f32": [
+            4,
+            4,
+            4
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        },
+        "right": {
+          "kind": "outward_box",
+          "min_f32": [
+            1,
+            1,
+            1
+          ],
+          "max_f32": [
+            3,
+            3,
+            3
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        }
+      },
+      "analytic": {
+        "outer_volume": 64.0,
+        "inner_volume": 8.0,
+        "intersection_volume": 8.0,
+        "union_volume": 64.0,
+        "left_difference_right_volume": 56.0,
+        "shell_policy": "inner_difference_surface_is_inward_oriented_cavity"
+      },
+      "required_evidence": [
+        "volume_difference_intersection",
+        "closed_output"
+      ],
+      "future_result_reference": {
+        "union": "accepted_outer_solid_after_shell_containment",
+        "intersection": "accepted_inner_solid_after_shell_containment",
+        "difference": "accepted_cavity_shell_after_shell_containment"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "No cross surface event; source-solid containment reference distinguishes outer and inner. Future difference cavity orientation is inward; ordinary ledger remains diagnostic."
+    },
+    {
+      "id": "cross_operand_vertex_tangent",
+      "category": "contact_and_coplanar",
+      "sources": {
+        "left": {
+          "kind": "outward_box",
+          "min_f32": [
+            0,
+            0,
+            0
+          ],
+          "max_f32": [
+            1,
+            1,
+            1
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        },
+        "right": {
+          "kind": "outward_box",
+          "min_f32": [
+            1,
+            1,
+            1
+          ],
+          "max_f32": [
+            2,
+            2,
+            2
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        }
+      },
+      "analytic": {
+        "intersection_volume": 0.0,
+        "pair_class_expectation": "tangent",
+        "must_not_be_classified_as": "disjoint"
+      },
+      "required_evidence": [
+        "empty_result_policy"
+      ],
+      "future_result_reference": {
+        "union": "unsupported_contact_failure_precedes_zero_volume_empty_inference",
+        "intersection": "unsupported_contact_failure_precedes_zero_volume_empty_inference",
+        "difference": "unsupported_contact_failure_precedes_zero_volume_empty_inference"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Diagnostic contact retained; event constructor returns unsupported-contact/coplanar InvalidArgument before any event ledger escapes."
+    },
+    {
+      "id": "cross_operand_edge_tangent",
+      "category": "contact_and_coplanar",
+      "sources": {
+        "left": {
+          "kind": "outward_box",
+          "min_f32": [
+            0,
+            0,
+            0
+          ],
+          "max_f32": [
+            1,
+            1,
+            1
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        },
+        "right": {
+          "kind": "outward_box",
+          "min_f32": [
+            1,
+            1,
+            0
+          ],
+          "max_f32": [
+            2,
+            2,
+            1
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        }
+      },
+      "analytic": {
+        "intersection_volume": 0.0,
+        "contact_measure": "one_dimensional",
+        "pair_class_expectation": "tangent"
+      },
+      "required_evidence": [
+        "empty_result_policy",
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "union": "unsupported_contact_failure_precedes_zero_volume_empty_inference",
+        "intersection": "unsupported_contact_failure_precedes_zero_volume_empty_inference",
+        "difference": "unsupported_contact_failure_precedes_zero_volume_empty_inference"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Diagnostic contact retained; event constructor returns unsupported-contact/coplanar InvalidArgument before any event ledger escapes."
+    },
+    {
+      "id": "coplanar_face_overlap",
+      "category": "contact_and_coplanar",
+      "sources": {
+        "left": {
+          "kind": "outward_box",
+          "min_f32": [
+            0,
+            0,
+            0
+          ],
+          "max_f32": [
+            1,
+            1,
+            1
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        },
+        "right": {
+          "kind": "outward_box",
+          "min_f32": [
+            1,
+            0,
+            0
+          ],
+          "max_f32": [
+            2,
+            1,
+            1
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        }
+      },
+      "analytic": {
+        "intersection_volume": 0.0,
+        "shared_contact_measure": "two_dimensional",
+        "pair_class_expectation": "coplanar_overlap",
+        "box_exception": "existing_axis_aligned_box_contract_only"
+      },
+      "required_evidence": [
+        "empty_result_policy"
+      ],
+      "future_result_reference": {
+        "union": "coplanar_overlap_failure_in_general_path",
+        "intersection": "coplanar_overlap_failure_in_general_path",
+        "difference": "coplanar_overlap_failure_in_general_path"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Diagnostic contact retained; event constructor returns unsupported-contact/coplanar InvalidArgument before any event ledger escapes."
+    },
+    {
+      "id": "partial_coplanar_triangle_overlap",
+      "category": "contact_and_coplanar",
+      "sources": {
+        "left": {
+          "kind": "outward_box",
+          "min_f32": [
+            0,
+            0,
+            0
+          ],
+          "max_f32": [
+            1,
+            1,
+            1
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        },
+        "right": {
+          "kind": "outward_box",
+          "min_f32": [
+            1,
+            0.25,
+            0.25
+          ],
+          "max_f32": [
+            2,
+            1.25,
+            1.25
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        }
+      },
+      "analytic": {
+        "pair_class_expectation": "coplanar_overlap",
+        "positive_area_overlap": true,
+        "must_not_be_classified_as": "tangent"
+      },
+      "required_evidence": [
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "union": "coplanar_overlap_failure",
+        "intersection": "coplanar_overlap_failure",
+        "difference": "coplanar_overlap_failure"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "At least one positive-area coplanar face-triangle overlap; current event constructor rejects. Never require every contact pair to be CoplanarOverlap."
+    },
+    {
+      "id": "near_crossing_below_tau",
+      "category": "representability_and_ambiguity",
+      "sources": {
+        "left": {
+          "kind": "outward_box",
+          "min_f32": [
+            0,
+            -1,
+            -1
+          ],
+          "max_f32": [
+            2,
+            1,
+            1
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        },
+        "right": {
+          "kind": "outward_box",
+          "min_f32": [
+            -2,
+            -0.75,
+            -0.75
+          ],
+          "max_f32": [
+            1.000000013351432e-10,
+            1.25,
+            1.25
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        }
+      },
+      "analytic": {
+        "delta_f32_bits": "0x2edbe6ff",
+        "intersection_volume": "49/16 * exact_rational(delta_f32)",
+        "pair_class_expectation": "at_least_one_ambiguous",
+        "construction_width": "positive_but_below_implemented_tau"
+      },
+      "required_evidence": [
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "union": "ambiguous_construction_failure",
+        "intersection": "ambiguous_construction_failure",
+        "difference": "ambiguous_construction_failure"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "At least one ambiguous diagnostic pair from an exact represented nonzero crossing thinner than tau; no silent Disjoint or event result."
+    },
+    {
+      "id": "translated_f32_ulp_boundary",
+      "category": "representability_and_ambiguity",
+      "sources": {
+        "left": {
+          "kind": "outward_box",
+          "min_f32": [
+            1048576,
+            0,
+            0
+          ],
+          "max_f32": [
+            1048577,
+            1,
+            1
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        },
+        "right": {
+          "kind": "outward_box",
+          "min_f32": [
+            1048577.125,
+            0,
+            0
+          ],
+          "max_f32": [
+            1048578.125,
+            1,
+            1
+          ],
+          "faces": "persisted_first_corner_outward_quad_fans",
+          "corner_uv0": "optional_explicit_per_corner"
+        }
+      },
+      "analytic": {
+        "left_volume": 1.0,
+        "right_volume": 1.0,
+        "intersection_volume": 0.0,
+        "gap": 0.125,
+        "ulp32_at_translation": 0.125,
+        "G1_expectation": "provably_disjoint_diagnostic_no_event",
+        "future_output_proposal": "U=0.125 yields B>=0.25 and D_feature>=2; rejection_by_that_proposal_is_not_a_current_G1_failure"
+      },
+      "required_evidence": [
+        "event_replay",
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "union": "accepted_only_if_B_and_downcast_guards_pass",
+        "intersection": "accepted_only_if_B_and_downcast_guards_pass",
+        "difference": "accepted_only_if_B_and_downcast_guards_pass"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Represented gap remains distinct and diagnostic Disjoint; record source bounds/spacing. Do not impose future B on current tau."
+    },
+    {
+      "id": "finite_f32_exponent_predicate_extremes",
+      "category": "representability_and_ambiguity",
+      "sources": {
+        "kind": "predicate_unit_fixture_not_required_valid_mesh",
+        "scales_f32_bits": [
+          "0x00000001",
+          "0x00800000",
+          "0x3f800000",
+          "0x7f7fffff"
+        ],
+        "points_at_each_scale": "(s,0,0),(0,s,0),(0,0,s),(0,0,0)"
+      },
+      "analytic": {
+        "predicate_expectation": "finite_positive_orientation; reversed_order_negative; repeated_point_zero",
+        "construction_expectation": "non_finite_or_over_budget_is_explicit_failure",
+        "must_not_be_classified_as": "silent_disjoint"
+      },
+      "required_evidence": [
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "all": "no_Boolean_result_expectation; predicate_only_fixture"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Independent positive nonzero orientation at each finite f32 exponent fixture; full editable/construction gates may reject those scales."
+    },
+    {
+      "id": "open_source_shell",
+      "category": "source_qualification",
+      "sources": "unit_cube_with_one_face_removed",
+      "analytic": {
+        "failure": "open_manifold",
+        "must_not_be_classified_as": "empty_result"
+      },
+      "required_evidence": [
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "ledger": "source_rejection",
+        "union": "source_rejection",
+        "intersection": "source_rejection",
+        "difference": "source_rejection"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Record source validity, deterministic diagnostic pair content, and explicit event success/rejection; never claim a Boolean mesh."
+    },
+    {
+      "id": "self_intersecting_source",
+      "category": "source_qualification",
+      "sources": "closed_local_faces_with_two_distant_surfaces_crossing",
+      "analytic": {
+        "failure": "distant_self_intersection",
+        "shell_containment_checked": false
+      },
+      "required_evidence": [
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "ledger": "source_audit_finding_or_rejection",
+        "union": "source_rejection",
+        "intersection": "source_rejection",
+        "difference": "source_rejection"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Record source validity, deterministic diagnostic pair content, and explicit event success/rejection; never claim a Boolean mesh."
+    },
+    {
+      "id": "nonplanar_source_face",
+      "category": "source_qualification",
+      "sources": "closed_mesh_with_one_nonplanar_persisted_polygon",
+      "analytic": {
+        "failure": "nonplanar_face",
+        "required_policy": "explicit_triangulation_or_reject"
+      },
+      "required_evidence": [
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "ledger": "source_rejection",
+        "union": "source_rejection",
+        "intersection": "source_rejection",
+        "difference": "source_rejection"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Record source validity, deterministic diagnostic pair content, and explicit event success/rejection; never claim a Boolean mesh."
+    },
+    {
+      "id": "degenerate_triangle",
+      "category": "source_qualification",
+      "sources": "closed_mesh_with_collinear_or_zero_area_triangle",
+      "analytic": {
+        "failure": "degenerate_triangle_or_feature_below_D_feature"
+      },
+      "required_evidence": [
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "ledger": "source_rejection",
+        "union": "source_rejection",
+        "intersection": "source_rejection",
+        "difference": "source_rejection"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Record source validity, deterministic diagnostic pair content, and explicit event success/rejection; never claim a Boolean mesh."
+    },
+    {
+      "id": "sparse_ids_and_storage_reordering",
+      "category": "identity_and_attributes",
+      "sources": {
+        "kind": "metamorphic",
+        "base_fixture": "rotated_transverse_cube",
+        "preparation": "assign_one_fixed_sparse_positive_ID_map_then_compare_storage_permutations_of_that_same_mesh",
+        "permutations": [
+          "reverse_vertex_array",
+          "reverse_face_array",
+          "fixed_seed_storage_shuffle"
+        ],
+        "persisted_face_corner_order": "unchanged"
+      },
+      "analytic": {
+        "identity_expectation": "same_persisted_IDs_corner_order_and_options; storage_order_is_not_identity",
+        "event_expectation": "same_event_ids_after_reordering"
+      },
+      "required_evidence": [
+        "event_replay",
+        "closed_output"
+      ],
+      "future_result_reference": {
+        "ledger": "byte_identical_canonical_records",
+        "union": "same_result_bytes_after_canonicalization",
+        "intersection": "same_result_bytes_after_canonicalization",
+        "difference": "same_target_ordered_result_bytes"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Byte-identical canonical diagnostic/event results or identical structured rejection for unchanged IDs/options. ID renaming changes provenance and is not required byte-equal."
+    },
+    {
+      "id": "uv_seam_and_material_provenance",
+      "category": "identity_and_attributes",
+      "sources": "transverse_shells_with_per_corner_uv_seams_and_distinct_material_slots",
+      "analytic": {
+        "uv_expectation": "barycentric_source_triangle_interpolation; seams_not_welded",
+        "material_expectation": "source_slot_lineage_preserved_or_explicit_merge_failure",
+        "normal_expectation": "corner_normals_cleared_in_first_version"
+      },
+      "required_evidence": [
+        "event_replay",
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "union": "accepted_only_with_attribute_and_output_qualification",
+        "intersection": "accepted_only_with_attribute_and_output_qualification",
+        "difference": "accepted_only_with_attribute_and_output_qualification"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Record source validity, deterministic diagnostic pair content, and explicit event success/rejection; never claim a Boolean mesh."
+    },
+    {
+      "id": "difference_operand_order",
+      "category": "identity_and_attributes",
+      "sources": "axis_aligned_overlap_fixture_evaluated_in_both_operand_orders",
+      "analytic": {
+        "commutativity": "difference_is_ordered",
+        "volume_each_order": 7.0,
+        "provenance_expectation": "target_identity_controls_material_and_id_allocation"
+      },
+      "required_evidence": [
+        "volume_difference_intersection",
+        "event_replay"
+      ],
+      "future_result_reference": {
+        "left_minus_right": "volume_7_and_target_lineage_left",
+        "right_minus_left": "volume_7_and_target_lineage_right"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Record source validity, deterministic diagnostic pair content, and explicit event success/rejection; never claim a Boolean mesh."
+    },
+    {
+      "id": "work_limit_and_atomic_failure",
+      "category": "budget_and_atomicity",
+      "sources": {
+        "kind": "per_counter_limit_boundary",
+        "base_fixture": "rotated_transverse_cube",
+        "method": "set_each_independent_limit_to_observed_required_count_and_one_below; separately_reach_default_cap_with_generated_bounded_input",
+        "proposed_fragment_caps": "not_executable_until_fragment_algorithm_exists"
+      },
+      "analytic": {
+        "limits": {
+          "source_triangles_per_operand": 16384,
+          "cross_ledger_primitive_aabb_tests_after_X_sweep": 1000000,
+          "cross_candidates": 1000000,
+          "non_disjoint_diagnostic_pair_entries": 262144,
+          "event_transverse_pairs": 262144,
+          "endpoint_events": 524288,
+          "event_participants": 1048576,
+          "close_event_tests": 1048576,
+          "solid_shells": 256,
+          "solid_containment_queries": 65536,
+          "solid_ray_triangle_tests": 1000000,
+          "solid_ray_attempts_per_query": 16
+        },
+        "failure_expectation": "source_scene_history_selection_and_allocator_unchanged",
+        "proposed_later_limits": {
+          "status": "not_implemented_freeze_with_triangulation_decision",
+          "fragments": 524288,
+          "candidate_geometry_bytes": 268435456,
+          "subdivision_depth": 64
+        }
+      },
+      "required_evidence": [
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "ledger": "explicit_work_limit_failure_before_partial_output",
+        "union": "work_limit_failure_before_commit",
+        "intersection": "work_limit_failure_before_commit",
+        "difference": "work_limit_failure_before_commit"
+      },
+      "fixture_execution_status": "acceptance_target_not_claimed_executed",
+      "g0_g1_expectation": "Exact-cap succeeds only if all geometry guards pass; one-below/invalid/overflow limits reject before partial ledger. Source/scene invariants independent of rejection reason."
+    },
+    {
+      "id": "cancel_during_construction",
+      "category": "budget_and_atomicity",
+      "sources": "rotated_transverse_fixture_with_deterministic_cancellation_after_event_batch",
+      "analytic": {
+        "failure": "cancelled",
+        "atomicity": "no_partial_mesh_and_no_persisted_id_consumption"
+      },
+      "required_evidence": [
+        "source_preservation"
+      ],
+      "future_result_reference": {
+        "union": "cancellation_failure_before_commit",
+        "intersection": "cancellation_failure_before_commit",
+        "difference": "cancellation_failure_before_commit"
+      },
+      "fixture_execution_status": "future_scene_or_cancellable_constructor_target",
+      "g0_g1_expectation": "Future cancellation acceptance target only; no current cancellation hook is claimed."
+    }
+  ],
+  "acceptance_rules": {
+    "strict_json": "no_duplicate_keys; no_NaN; no_Infinity; no_overflow_floats",
+    "G0_subcontract_frozen": [
+      "represented_source_predicate_boundary",
+      "implemented_tau_over_8_contract",
+      "support_key_and_candidate_order_rules",
+      "contact_empty_coplanar_semantics",
+      "fixture_categories_and_analytic_targets"
+    ],
+    "G0_open": [
+      "constrained_triangulation_algorithm_and_dependency_license_decision",
+      "fragment_accounting_caps"
+    ],
+    "G1_required_evidence": [
+      "independent_guarded_f64_event_oracle",
+      "shared_support_reuse_and_conservative_close_event_rejection",
+      "source_surface_and_solid_qualification_with_recorded_limits",
+      "reordering_and_process_replay_identity"
+    ],
+    "later_result_gates": [
+      "fragment_graph_coverage",
+      "inside_outside_classification",
+      "stitching_and_output_topology",
+      "binary32_quantization_and_error_certificates",
+      "scene_transaction_failure_atomicity",
+      "human_and_agent_integration"
+    ],
+    "current_implementation_boundary": "source_and_f64_event_diagnostics_only; no_general_Boolean_mesh_command_or_modifier"
+  },
+  "execution_claim": "Fixture recipes and analytic targets only; no claim that all meshes are materialized or tests executed.",
+  "implemented_default_limits": {
+    "source_triangles_per_operand": 16384,
+    "cross_ledger_primitive_aabb_tests_after_X_sweep": 1000000,
+    "cross_candidates": 1000000,
+    "non_disjoint_diagnostic_pair_entries": 262144,
+    "event_transverse_pairs": 262144,
+    "endpoint_events": 524288,
+    "event_participants": 1048576,
+    "close_event_tests": 1048576,
+    "solid_shells": 256,
+    "solid_containment_queries": 65536,
+    "solid_ray_triangle_tests": 1000000,
+    "solid_ray_attempts_per_query": 16
+  },
+  "proposed_splitter_limits": {
+    "status": "not_implemented_freeze_with_triangulation_decision",
+    "fragments": 524288,
+    "candidate_geometry_bytes": 268435456,
+    "subdivision_depth": 64
+  },
+  "oracle_policy": {
+    "source_geometry": "Use actual persisted f32 bits promoted to exact rational values; no ideal unrounded rotations.",
+    "triangle_predicates": "Independent i128 determinant when integer range is certified; otherwise exact rational determinant.",
+    "event_construction": "Independent exact rational edge-plane root and source support; compare current f64 guard/residual, not kernel output as oracle.",
+    "future_volume": "Exact rational polyhedral halfspace/plane intersection or analytic interval integration independent of kernel; topology is checked separately.",
+    "pair_class_rule": "At-least-one expectations apply to candidate sets; not every pair is required to have the named class.",
+    "general_result_claim": false
+  }
+}

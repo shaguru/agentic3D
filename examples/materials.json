@@ -1,0 +1,17 @@
+[
+  {
+    "command": "material.create",
+    "args": {
+      "material": {
+        "name": "Ocean",
+        "base_color": [0.03, 0.28, 0.38, 1.0],
+        "metallic": 0.65,
+        "roughness": 0.22,
+        "emission_color": [0.0, 0.15, 0.3],
+        "emission_strength": 0.25,
+        "ambient_occlusion": 0.8
+      }
+    }
+  },
+  {"command": "material.assign", "args": {"object_id": 1, "material": "Ocean"}}
+]

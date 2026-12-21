@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EZEE · Find an editor action</title>
+<style>
+:root{color-scheme:dark;--ink:#e3edf5;--muted:#b6c8d7;--line:#425165;--panel:#192530}*{box-sizing:border-box}body{margin:0;background:#101820;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}main{max-width:90rem;margin:auto;padding:clamp(1rem,3vw,3rem)}h1{font-size:clamp(1.9rem,4vw,3rem);margin:.3em 0}p{max-width:78ch}a{color:#9ad8ff}small{display:block;font-weight:400;color:var(--muted)}label{display:block;font-weight:650}input{width:min(100%,38rem);background:#101820;border:1px solid #91a8bb;color:var(--ink);font:inherit;padding:.6em;margin:.35rem 0}a:focus-visible,input:focus-visible,.scroll:focus-visible{outline:3px solid #ffce75;outline-offset:3px}.scroll{overflow:auto;border:1px solid var(--line);max-height:64vh}table{border-collapse:separate;border-spacing:0;width:100%;font-size:.94rem}td,th{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td:nth-child(n+3){white-space:nowrap}thead th{position:sticky;top:0;background:#283a4a}tbody th{min-width:15rem}tbody tr:nth-child(even){background:var(--panel)}code{font-size:.89em}#count{margin:.35rem 0 .6rem}footer{margin-top:1rem;color:var(--muted)}
+</style></head><body><main>
+<nav aria-label="Manual"><a href="HUMAN_QUICKSTART.md">Human quick start</a> · <a href="COMMAND_REFERENCE.md">Scene command reference</a></nav>
+<h1>Find an editor action</h1>
+<p>Look up an action by name, context, shortcut or API name. Each column shows the shipped preset before custom overrides. <strong>Unbound</strong> means there is no default keyboard shortcut in that preset. Use the editor’s F3 palette to find the action.</p>
+<label for="query">Search actions</label><input type="search" id="query" placeholder="Try bevel, edge mode or Ctrl+R" autocomplete="off" aria-controls="actions">
+<p role="status" id="count">Showing ACTION_COUNT of ACTION_COUNT actions.</p>
+<div class="scroll" role="region" aria-label="Action results" tabindex="0"><table id="actions"><thead><tr><th scope="col">Action / manual</th><th scope="col">Context</th><!-- preset headings --><th scope="col">API name</th></tr></thead><tbody>
+<!-- action rows -->
+</tbody></table></div>
+<footer>Brackets on a shortcut show the binding context. To call an action through a live editor bridge, use <code>app.native_action("ui.bevel")</code> with the corresponding API name. For direct edits such as <code>mesh.bevel_edges</code>, use the <a href="COMMAND_REFERENCE.md">scene command reference</a>.</footer>
+</main><script>
+const query = document.getElementById('query'), count = document.getElementById('count');
+const entries = Array.from(document.querySelectorAll('tbody tr'), row => [row, Array.from(row.cells, c => c.textContent).join(' ').toLowerCase()]);
+query.addEventListener('input', () => {
+  const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean); let visible = 0;
+  for (const [row, text] of entries) { row.hidden = !terms.every(t => text.includes(t)); if (!row.hidden) visible++; }
+  count.textContent = `Showing ${visible} of ${entries.length} actions.` + (visible ? '' : ' Try a shorter name or clear the search.');
+});
+</script></body></html>

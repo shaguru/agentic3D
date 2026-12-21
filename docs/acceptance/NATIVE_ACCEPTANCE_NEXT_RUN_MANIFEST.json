@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "prepared_date": "2026-11-04",
+  "status": "planned; not run",
+  "plan": "docs/acceptance/NATIVE_ACCEPTANCE_NEXT_RUN_PLAN.md",
+  "read_only_inventory": "artifacts/native-os-input-acceptance-audit-20261104.json",
+  "candidate": {
+    "frozen": false,
+    "directory": null,
+    "package_sha256": null,
+    "app_sha256": null,
+    "cli_sha256": null,
+    "registry_artifact": null,
+    "helper_sha256": null,
+    "sdk_identity": null
+  },
+  "observer": null,
+  "started_utc": null,
+  "finished_utc": null,
+  "run_directory": null,
+  "observation_channel": {
+    "window_capture": "not attempted in this review",
+    "accessibility_tree": "not attempted in this review",
+    "screen_reader": "not attempted in this review; no speech evidence is claimed",
+    "focus_semantics": "not attempted in this review; optional bounded focus transitions are unqualified",
+    "interaction": "not attempted in this review; optional bounded keyboard/pointer/mixed actions are unqualified",
+    "local_observer_or_recording": null,
+    "read_only_window_diagnostics": {
+      "status": "not-run",
+      "command": "python tools/verify_native_os_input.py --diagnose-window --output <run>/window-diagnostics.json",
+      "sends_input": false,
+      "records": ["target/foreground HWND and PID", "window/client geometry", "monitor/virtual-desktop metrics", "available DPI", "process image/helper hashes"]
+    }
+  },
+  "profiles": [
+    {"id": "3ds Max", "status": "not-run", "run_directory": null},
+    {"id": "Blender", "status": "not-run", "run_directory": null},
+    {"id": "Maya", "status": "not-run", "run_directory": null}
+  ],
+  "tooling_prerequisites": {
+    "session_recorder_implemented": true,
+    "session_recorder_mocked_validation": true,
+    "session_recorder_real_windows_qualified": false,
+    "focused_helper_test_count": 68,
+    "note": "Use session create/append/finalize to preserve target identity and global event order. Independent single-shot reports cannot be imported or concatenated. Mocked recorder and interaction evidence coverage do not qualify real native acceptance."
+  },
+  "gates": {
+    "native_os_input_verified": false,
+    "keyboard_only_workflow_verified": false,
+    "native_screen_reader_verified": false,
+    "expert_workflow_acceptance_complete": false,
+    "presentation_fps_verified": false,
+    "qualified_responsiveness_passed": false,
+    "supported_platform_matrix_complete": false,
+    "public_alpha_gates_complete": false
+  }
+}

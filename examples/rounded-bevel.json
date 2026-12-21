@@ -1,0 +1,6 @@
+[
+  {"command": "mesh.uv_box_project", "args": {"object_id": 1, "tiles_per_meter": 1.0}},
+  {"command": "mesh.bevel_edges", "args": {"object_id": 1, "edges": [{"from": 2, "to": 6}, {"from": 5, "to": 6}, {"from": 6, "to": 7}], "width": 0.3, "segments": 6, "profile": 0.5}},
+  {"command": "scene.create_cube", "args": {"name": "Rounded modifier", "size": 2.0}},
+  {"command": "modifier.add_bevel", "args": {"object_id": 2, "name": "Circular", "width": 0.2, "segments": 8, "profile": 0.5}}
+]

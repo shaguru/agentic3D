@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "status": "open",
+  "gate": "open",
+  "native_os_input_verified": false,
+  "reason": "No external semantic observer has supplied complete workflow evidence for this workspace.",
+  "workflow": [
+    {"id": "startup", "status": "not-run", "evidence": null},
+    {"id": "profile-selection", "status": "not-run", "evidence": null},
+    {"id": "modeling", "status": "not-run", "evidence": null},
+    {"id": "cancel", "status": "not-run", "evidence": null},
+    {"id": "failed-save", "status": "not-run", "evidence": null},
+    {"id": "reopen", "status": "not-run", "evidence": null},
+    {"id": "human-agent-draft-conflict", "status": "not-run", "evidence": null}
+  ],
+  "acceptance_rule": "Promote only after annotating a completed dispatch report: every step must pass with observed_by, result, assertions, and unique event_sequences in workflow order. Every requested packet must be successfully recorded with the original target process and foreground-window evidence; stopped or partial traces cannot promote.",
+  "observer_instructions": [
+    "Copy this manifest to a new artifact file; leave this template open.",
+    "After recording the actual workflow, replace each completed step's evidence with observed_by, a visible result, explicit assertion strings, and the successful event sequence indices for that step.",
+    "Use separate, ordered event sequences for the seven steps; one dispatched key cannot prove multiple steps.",
+    "Supply the complete observation snapshot on each annotation; omitted steps reset to not-run.",
+    "Preserve the raw dispatch report and annotation output. The recorder records both input-file SHA-256 values.",
+    "Run verify_native_os_input.py with --annotate-report and --observation-file only after dispatch is complete.",
+    "For session mode, finalize the raw session and retain its immutable checkpoint directory beside the original JSON. Annotate to a separate output; independent probe reports cannot be imported or concatenated."
+  ]
+}

@@ -1,0 +1,173 @@
+[
+  {
+    "command": "scene.create_cube",
+    "args": {
+      "name": "Beveled recessed prop",
+      "size": 2.0
+    }
+  },
+  {
+    "command": "mesh.select_vertices",
+    "args": {
+      "object_id": 1,
+      "vertex_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  {
+    "command": "mesh.transform_components",
+    "args": {
+      "object_id": 1,
+      "targets": {
+        "vertices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation_degrees": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.4,
+          0.9,
+          0.35
+        ]
+      }
+    }
+  },
+  {
+    "command": "scene.select_object",
+    "args": {
+      "id": 1
+    }
+  },
+  {
+    "command": "mesh.bevel",
+    "args": {
+      "object_id": 1,
+      "width": 0.06,
+      "segments": 3,
+      "profile": 0.5
+    }
+  },
+  {
+    "command": "mesh.select_faces",
+    "args": {
+      "object_id": 1,
+      "face_ids": [
+        378
+      ]
+    }
+  },
+  {
+    "command": "mesh.inset",
+    "args": {
+      "object_id": 1,
+      "face_ids": [
+        378
+      ],
+      "amount": 0.16
+    }
+  },
+  {
+    "command": "mesh.select_faces",
+    "args": {
+      "object_id": 1,
+      "face_ids": [
+        555
+      ]
+    }
+  },
+  {
+    "command": "mesh.extrude",
+    "args": {
+      "object_id": 1,
+      "face_ids": [
+        555
+      ],
+      "distance": -0.08
+    }
+  },
+  {
+    "command": "mesh.uv_box_project",
+    "args": {
+      "object_id": 1,
+      "tiles_per_meter": 1
+    }
+  },
+  {
+    "command": "material.create",
+    "args": {
+      "material": {
+        "name": "Prop Paint",
+        "base_color": [
+          0.12,
+          0.32,
+          0.42,
+          1
+        ],
+        "metallic": 0.35,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "command": "material.assign",
+    "args": {
+      "object_id": 1,
+      "material": "Prop Paint"
+    }
+  },
+  {
+    "command": "render.settings",
+    "args": {
+      "settings": {
+        "camera": {
+          "position": [
+            4,
+            -5,
+            3
+          ],
+          "target": [
+            0,
+            0,
+            0.1
+          ],
+          "up": [
+            0,
+            0,
+            1
+          ],
+          "fov_degrees": 42
+        },
+        "width": 192,
+        "height": 128,
+        "samples": 2,
+        "max_bounces": 2,
+        "seed": 42
+      }
+    }
+  }
+]

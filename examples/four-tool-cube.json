@@ -1,0 +1,9 @@
+[
+  {"args": {"edges": [{"from": 2, "to": 6}], "object_id": 1}, "command": "mesh.select_edges"},
+  {"args": {"edges": [{"from": 2, "to": 6}], "object_id": 1, "profile": 0.5, "segments": 4, "width": 0.1}, "command": "mesh.bevel_edges"},
+  {"args": {"face_ids": [47], "object_id": 1}, "command": "mesh.select_faces"},
+  {"args": {"distance": 0.4, "face_ids": [47], "object_id": 1}, "command": "mesh.extrude"},
+  {"args": {"amount": 0.0152, "face_ids": [67], "object_id": 1}, "command": "mesh.inset"},
+  {"args": {"edges": [{"from": 1, "to": 5}], "object_id": 1}, "command": "mesh.select_edges"},
+  {"args": {"edge": {"from": 1, "to": 5}, "object_id": 1, "position": 0.5}, "command": "mesh.loop_cut"}
+]

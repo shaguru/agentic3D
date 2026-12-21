@@ -1,0 +1,194 @@
+[
+  {
+    "command": "scene.create_cylinder",
+    "args": {
+      "name": "Hard surface handle",
+      "radius": 0.35,
+      "depth": 3,
+      "segments": 24,
+      "height_segments": 2,
+      "capped": true
+    }
+  },
+  {
+    "command": "mesh.select_edges",
+    "args": {
+      "object_id": 1,
+      "edges": [
+        {
+          "from": 1,
+          "to": 25
+        }
+      ]
+    }
+  },
+  {
+    "command": "mesh.loop_cut",
+    "args": {
+      "object_id": 1,
+      "edge": {
+        "from": 1,
+        "to": 25
+      },
+      "position": 0.5
+    }
+  },
+  {
+    "command": "mesh.select_edges",
+    "args": {
+      "object_id": 1,
+      "edges": [
+        {
+          "from": 25,
+          "to": 49
+        }
+      ]
+    }
+  },
+  {
+    "command": "mesh.loop_cut",
+    "args": {
+      "object_id": 1,
+      "edge": {
+        "from": 25,
+        "to": 49
+      },
+      "position": 0.5
+    }
+  },
+  {
+    "command": "mesh.select_faces",
+    "args": {
+      "object_id": 1,
+      "face_ids": [
+        121,
+        122
+      ]
+    }
+  },
+  {
+    "command": "mesh.inset",
+    "args": {
+      "object_id": 1,
+      "face_ids": [
+        121,
+        122
+      ],
+      "amount": 0.08
+    }
+  },
+  {
+    "command": "mesh.select_faces",
+    "args": {
+      "object_id": 1,
+      "face_ids": [
+        315,
+        364
+      ]
+    }
+  },
+  {
+    "command": "mesh.extrude_options",
+    "args": {
+      "object_id": 1,
+      "face_ids": [
+        315,
+        364
+      ],
+      "distance": 0.18,
+      "individual": true,
+      "direction": null
+    }
+  },
+  {
+    "command": "scene.select_object",
+    "args": {
+      "id": 1
+    }
+  },
+  {
+    "command": "mesh.bevel",
+    "args": {
+      "object_id": 1,
+      "width": 0.025,
+      "segments": 1,
+      "profile": 0.5
+    }
+  },
+  {
+    "command": "scene.transform",
+    "args": {
+      "object_id": 1,
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0.5
+        ],
+        "rotation_degrees": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "command": "material.create",
+    "args": {
+      "material": {
+        "name": "Handle Metal",
+        "base_color": [
+          0.12,
+          0.16,
+          0.2,
+          1
+        ],
+        "metallic": 0.7,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "command": "material.assign",
+    "args": {
+      "object_id": 1,
+      "material": "Handle Metal"
+    }
+  },
+  {
+    "command": "render.settings",
+    "args": {
+      "settings": {
+        "camera": {
+          "position": [
+            4,
+            -5,
+            3
+          ],
+          "target": [
+            0,
+            0,
+            0.1
+          ],
+          "up": [
+            0,
+            0,
+            1
+          ],
+          "fov_degrees": 42
+        },
+        "width": 192,
+        "height": 128,
+        "samples": 2,
+        "max_bounces": 2,
+        "seed": 42
+      }
+    }
+  }
+]

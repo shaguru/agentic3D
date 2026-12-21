@@ -1,0 +1,12 @@
+[
+  {
+    "command": "modifier.add_bevel",
+    "args": {
+      "object_id": 1,
+      "name": "Edge chamfer",
+      "width": 0.12,
+      "segments": 1,
+      "profile": 0.5
+    }
+  }
+]
