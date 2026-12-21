@@ -58,7 +58,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           target/debug/ezee.exe assets artifacts/python-textures.ezee
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          target/debug/ezee.exe render artifacts/python-textures.ezee artifacts/python-textures.png
+          target/debug/ezee.exe render artifacts/python-textures.ezee artifacts/python-textures-cli.png
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           target/debug/ezee.exe new artifacts/modifier.ezee
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
