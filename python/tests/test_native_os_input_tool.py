@@ -759,7 +759,7 @@ class NativeOsInputToolTests(unittest.TestCase):
         self.assertEqual(annotated["semantic_observation"]["status"], "passed")
         self.assertTrue(annotated["native_os_input_verified"])
         self.assertEqual(annotated["gate"], "passed")
-        self.assertEqual(annotated["semantic_observation"]["source"], str(observation_path))
+        self.assertEqual(annotated["semantic_observation"]["source"], str(observation_path.resolve()))
         self.assertTrue(annotated["semantic_observation"]["promotion_checks"]["ordered_disjoint_event_trace"])
 
     def test_semantic_passes_without_dispatch_cannot_promote_native_gate(self) -> None:
@@ -1231,7 +1231,7 @@ class NativeOsInputToolTests(unittest.TestCase):
             kernel.QueryFullProcessImageNameW.side_effect = image
             identity = NATIVE_INPUT._process_record(kernel, 42)
             self.assertEqual(identity["creation_time"], (2 << 32) | 123)
-            self.assertEqual(identity["image_path"], image_path)
+            self.assertEqual(identity["image_path"], str(Path(image_path).resolve()))
             kernel.CloseHandle.assert_called_once_with(77)
             kernel.CloseHandle.reset_mock()
             kernel.QueryFullProcessImageNameW.side_effect = None

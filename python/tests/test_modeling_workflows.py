@@ -61,7 +61,8 @@ class ModelingWorkflowContractTests(unittest.TestCase):
         self.assertEqual([command["command"] for command in fixture["command_array"]], [
             "scene.create_cube", "mesh.transform_components", "mesh.inset", "mesh.extrude",
             "mesh.bevel_edges"])
-        self.assertEqual(hashlib.sha256(Path(fixture["commands_path"]).read_bytes()).hexdigest(),
+        command_bytes = Path(fixture["commands_path"]).read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(hashlib.sha256(command_bytes).hexdigest(),
                          "0fa357fd633a046fddfe9749cd2a9ecca0c4dedd56b37ca9e5806791f712747c")
         self.assertEqual(fixture["checkpoints"][-1]["after_command"], 5)
         self.assertEqual(fixture["expected_digest"], fixture["checkpoints"][-1]["expected"]["digest"])
