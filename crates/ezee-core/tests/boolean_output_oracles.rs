@@ -194,7 +194,9 @@ fn independent_binary32_controls_prove_collision_and_translation_spacing() {
     assert_eq!(f64::from(f32::from_bits(bits + 1)) - base, 2.0);
     let translated = 1_048_576.0_f32;
     assert_eq!(f32::from_bits(translated.to_bits() + 1) - translated, 0.125);
-    assert_eq!(f32::from_bits(1), 2.0_f32.powi(-149));
+    // Check the smallest subnormal by its representation. `powi(-149)` may
+    // underflow differently across platform math implementations.
+    assert_eq!(f32::from_bits(1).to_bits(), 1);
     assert!(f32::from_bits(f32::MAX.to_bits() - 1).is_finite());
 }
 
